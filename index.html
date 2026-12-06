@@ -230,7 +230,7 @@ button:disabled {
   <div id="legendBox">
     <h3>Legenda</h3>
     <div class="legend-entry">
-      <div class="legend-key">regola 45<span class="spade">♠</span><span class="heart">♥</span><span class="diamond">♦</span></div>con due colori quinti inizia dal più alto di rango
+      <div class="legend-key">regola 45<span class="spade">♠</span><span class="heart">♥</span><span class="diamond">♦</span><span class="club">♣</span></div>con due colori quinti inizia dal più alto di rango
 con un colore lungo e uno quarto inizia dal lungo
 con due colori quarti inizia dal più basso di rango</div>
     <button id="legendClose" onclick="toggleLegend()">Chiudi</button>
@@ -320,9 +320,9 @@ notes["2N-3F-3C-3P-4P"] = "Fit 5-3 trovato";
 notes["2N-3F-3C-3P-3N"] = "ha 2♠\nconclusiva";
 notes["2N-3F-3P-4C"] = "?????\n\nho 5♥\nconclusiva";
 
-notes["2N-3Q"] = "ho 5+♦\nforzante";
-notes["2N-3C"] = "ho 5+♥\nforzante";
-notes["2N-3P"] = "ho 5+♠\nforzante";
+notes["2N-3Q"] = "ho 5+♦\nforzante manche";
+notes["2N-3C"] = "ho 5+♥\nforzante manche";
+notes["2N-3P"] = "ho 5+♠\nforzante manche";
 notes["2N-3C-4C"] = "Fit trovato\nha 3+♥\nconclusiva";
 notes["2N-3C-3N"] = "ha 2-♥\nconclusiva";
 notes["2N-3P-4P"] = "Fit trovato\nha 3+♠\nconclusiva";
@@ -351,16 +351,16 @@ for (const t of ["F","Q","C","P","N"]) {
 // --- Risposte a 1♦ ---
 notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥, 5+pt\n1-su-1: forzante";
 notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠, 5+pt\n1-su-1: forzante";
-notes["1Q-1N"] = "Risposta a 1♦\n\nho 5-10pt\nnessun 4+♥, nessun 4+♠\nnon forzante";
+notes["1Q-1N"] = "Risposta a 1♦\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
 notes["1Q-2F"] = "Risposta a 1♦\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
-notes["1Q-2Q"] = "Appoggio a 2♦\n\nFit 4-5 trovato\n\nho 5-9pt, 4+♦\nlimitativo";
+notes["1Q-2Q"] = "Appoggio a 2♦\n\nFit 4-5 trovato\n\nho 5-9pt, 4+♦\nlimitativa";
 
 // --- Risposte a 1♥ ---
 notes["1C-1P"] = "Risposta a 1♥\n\nho 4+♠, 5+pt\n1-su-1: forzante";
-notes["1C-1N"] = "Risposta a 1♥\n\nho 5-10pt\nnessun fit a ♥ (meno di 3♥), nessun 4+♠";
+notes["1C-1N"] = "Risposta a 1♥\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
 notes["1C-2F"] = "Risposta a 1♥\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
 notes["1C-2Q"] = "Risposta a 1♥\n\nho 12+pt, 4+♦\n2-su-1: Forzante Manche";
-notes["1C-2C"] = "Appoggio a 2♥\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♥\nlimitativo";
+notes["1C-2C"] = "Appoggio a 2♥\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♥\nlimitativa";
 notes["1C-2N"] = "Risposta a 1♥\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
 notes["1C-3C"] = "Appoggio a 3♥\n\nFit 3-5 trovato\n\nho 10-11pt, 3+♥\ninvitante";
 notes["1C-3C-P"] = "Passo a 3♥\n\nha 12-13pt\nminima: la manche non c'è";
@@ -369,16 +369,19 @@ notes["1C-3N"] = "Risposta a 1♥\n\nho 12-15pt, bilanciata\nnessun fit nei nobi
 notes["1C-4C"] = "Appoggio a 4♥\n\nFit 4+ trovato\n\nho 11-pt rivalutata, sbilanciata\n4+♥, capacità di taglio dal lato di atout corto\nconclusiva";
 
 // --- Risposte a 1♠ ---
-notes["1P-2P"] = "Appoggio a 2♠\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♠\nlimitativo";
+notes["1P-2P"] = "Appoggio a 2♠\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♠\nlimitativa";
 notes["1P-3P"] = "Appoggio a 3♠\n\nFit 3-5 trovato\n\nho 10-11pt, 3+♠\ninvitante";
 notes["1P-3P-P"] = "Passo a 3♠\n\nha 12-13pt\nminima: la manche non c'è";
 notes["1P-3P-4P"] = "Manche a 4♠\n\nha 14+pt\naccetta l'invito";
 notes["1P-4P"] = "Appoggio a 4♠\n\nFit 4+ trovato\n\nho 11-pt rivalutata, sbilanciata\n4+♠, capacità di taglio dal lato di atout corto\nconclusiva";
+notes["1P-2F"] = "Risposta a 1♠\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
+notes["1P-2Q"] = "Risposta a 1♠\n\nho 12+pt, 4+♦\n2-su-1: Forzante Manche";
+notes["1P-2C"] = "Risposta a 1♠\n\nho 12+pt, 4+♥\n2-su-1: Forzante Manche";
 
 // --- Risposte a 1♣ ---
-notes["1F-1Q"] = "Risposta a 1♣\n\nho 5+♦ (regola 45♠♥♦), 5-11pt\n1-su-1: forzante";
-notes["1F-1C"] = "Risposta a 1♣\n\nho 4+♥ (regola 45♠♥♦), 5-11pt\n1-su-1: forzante";
-notes["1F-1P"] = "Risposta a 1♣\n\nho 4+♠ (regola 45♠♥♦), 5-11pt\n1-su-1: forzante";
+notes["1F-1Q"] = "Risposta a 1♣\n\nho 5+♦ (regola 45♠♥♦♣), 5-11pt\n1-su-1: forzante";
+notes["1F-1C"] = "Risposta a 1♣\n\nho 4+♥ (regola 45♠♥♦♣), 5-11pt\n1-su-1: forzante";
+notes["1F-1P"] = "Risposta a 1♣\n\nho 4+♠ (regola 45♠♥♦♣), 5-11pt\n1-su-1: forzante";
 notes["1F-2F"] = "Colore nuovo a 2♣\n\nho 12+pt, 4+♣\nnon è un appoggio (1♣ può essere corto)";
 
 // --- Risposte facili a 1NT ---
