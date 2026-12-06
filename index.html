@@ -179,11 +179,52 @@ notes["1C"] = "Apertura 1♥\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♥, 4-�
 notes["1P"] = "Apertura 1♠\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♠, 5-♥";
 notes["1N"] = "Apertura 1NT\n\nha 15-17h, bilanciata";
 
-notes["2F"] = "Apertura 2♣\n\nha 21+h\nambigua: può essere bilanciata fortissima (24+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare";
+notes["2F"] = "Apertura 2♣\n\nha 21+h\nambigua: può essere bilanciata fortissima (23+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare";
 notes["2Q"] = "Apertura 2♦\n\nha 21+h, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare";
 notes["2C"] = "Apertura 2♥\n\nha 21+h, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare";
 notes["2P"] = "Apertura 2♠\n\nha 21+h, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nIl rispondente non può passare";
-notes["2N"] = "Apertura 2NT\n\nha 21-23h, bilanciata";
+notes["2N"] = "Apertura 2NT\n\nha 20-22h, bilanciata";
+notes["2N-P"] = "Passo a 2NT\n\nho 0-2h";
+notes["2N-3N"] = "ho 4-11h, bilanciata";
+notes["2N-4C"] = "ho 4-11h, 6+♥\nconclusiva";
+notes["2N-4P"] = "ho 4-11h, 6+♠\nconclusiva";
+notes["2N-6N"] = "ho 12-15h, bilanciata\nconclusiva";
+notes["2N-7N"] = "ho 16+h, bilanciata";
+notes["2N-6C"] = "ho 12-15h, 6+♥\nconclusiva";
+notes["2N-6P"] = "ho 12-15h, 6+♠\nconclusiva";
+// --- Stayman 2NT ---
+notes["2N-3F"] = "Stayman\n\nho 4-11h, 4-5♥ o 4-5♠";
+notes["2N-3F-3Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
+notes["2N-3F-3C"] = "Risposta Stayman\n\nha 4+♥, 3-♠";
+notes["2N-3F-3P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
+notes["2N-3F-3N"] = "Risposta Stayman\n\nha 4♥, 4♠";
+notes["2N-3F-3C-4C"] = "Fit trovato";
+notes["2N-3F-3P-4P"] = "Fit trovato";
+notes["2N-3F-3N-4C"] = "Fit trovato";
+notes["2N-3F-3N-4P"] = "Fit trovato";
+notes["2N-3F-3Q-3N"] = "Fit non trovato\nconclusiva";
+notes["2N-3F-3C-3N"] = "Fit non trovato\nconclusiva";
+notes["2N-3F-3P-3N"] = "Fit non trovato\nconclusiva";
+notes["2N-3F-3Q-3C"] = "ho 5♥\ncerco fit 5-3";
+notes["2N-3F-3Q-3C-4C"] = "Fit 5-3 trovato";
+notes["2N-3F-3Q-3C-3N"] = "ha 2♥\nconclusiva";
+notes["2N-3F-3Q-3P"] = "ho 5♠\ncerco fit 5-3";
+notes["2N-3F-3Q-3P-4P"] = "Fit 5-3 trovato";
+notes["2N-3F-3Q-3P-3N"] = "ha 2♠\nconclusiva";
+notes["2N-3F-3C-3P"] = "ho 5♠\ncerco fit 5-3";
+notes["2N-3F-3C-3P-4P"] = "Fit 5-3 trovato";
+notes["2N-3F-3C-3P-3N"] = "ha 2♠\nconclusiva";
+notes["2N-3F-3P-4C"] = "?????\n\nho 5♥\nconclusiva";
+
+notes["2N-3Q"] = "ho 5+♦\nforzante";
+notes["2N-3C"] = "ho 5+♥\nforzante";
+notes["2N-3P"] = "ho 5+♠\nforzante";
+notes["2N-3C-4C"] = "Fit trovato\nha 3+♥\nconclusiva";
+notes["2N-3C-3N"] = "ha 2-♥\nconclusiva";
+notes["2N-3P-4P"] = "Fit trovato\nha 3+♠\nconclusiva";
+notes["2N-3P-3N"] = "ha 2-♠\nconclusiva";
+notes["2N-3Q-5Q"] = "Fit trovato\nha 3+♦\nconclusiva";
+notes["2N-3Q-3N"] = "ha 2-♦\nconclusiva";
 
 // --- Barrage ---
 for (const [t, s] of [["F", "♣"], ["Q", "♦"], ["C", "♥"], ["P", "♠"]]) {
@@ -234,7 +275,7 @@ notes["1N-4P"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), abbiamo almeno 24h in
 // --- Stayman ---
 notes["1N-2F"] = "Stayman\n\nho 8+h, 4-5♥ o 4-5♠\ninterrogativa: chiede i colori nobili quarti dell'apertore";
 notes["1N-2F-2Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
-notes["1N-2F-2C"] = "Risposta Stayman\n\nha 4+♥, 4-♠";
+notes["1N-2F-2C"] = "Risposta Stayman\n\nha 4+♥, 3-♠";
 notes["1N-2F-2P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
 notes["1N-2F-2N"] = "Risposta Stayman\n\nha 4♥, 4♠";
 
