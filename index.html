@@ -208,14 +208,6 @@ button:disabled {
   padding: 0;
   line-height: 1;
 }
-.snowflake {
-  position: fixed;
-  color: #cce8ff;
-  pointer-events: none;
-  z-index: 999;
-  user-select: none;
-  opacity: 0.7;
-}
 </style>
 </head>
 <body>
@@ -649,17 +641,6 @@ function resetAuction() {
 render();
 
 
-(function() {
-  for (let i = 0; i < 20; i++) {
-    const sf = document.createElement('div');
-    sf.className = 'snowflake';
-    sf.textContent = '❄';
-    sf.style.left = (Math.random() * 100) + 'vw';
-    sf.style.top = (Math.random() * 100) + 'vh';
-    sf.style.fontSize = (10 + Math.random() * 16) + 'px';
-    document.body.appendChild(sf);
-  }
-})();
 </script>
 
 </body>
