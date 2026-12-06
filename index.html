@@ -15,6 +15,14 @@ body {
   margin: 0;
   padding: 10px 18px 18px;
 }
+#garlandLine {
+  text-align: center;
+  font-size: 13px;
+  margin: 6px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.85;
+}
 h1 {
   text-align: center;
   font-size: 18px;
@@ -143,6 +151,7 @@ button:disabled {
 <div id="current">Nessuna licita effettuata</div>
 
 <div class="grid" id="grid"></div>
+<div id="garlandLine">🎄🔴🟢🔴🟢🔴🟢🎄🔴🟢🔴🟢🔴🟢🎄🔴🟢🔴🟢🔴🟢🎄</div>
 <div class="bottom-row" id="bottomRow">
   <button class="small-undo" onclick="undoLast()">←</button>
   <button id="passBtn" class="pass" onclick="selectBid(PASS)">Passo</button>
@@ -463,16 +472,19 @@ function resetAuction() {
 
 render();
 
+
 (function() {
   for (let i = 0; i < 14; i++) {
-    const sf = document.createElement('div');
-    sf.className = 'snowflake';
-    sf.textContent = '❄';
-    sf.style.left = (Math.random() * 100) + 'vw';
-    sf.style.fontSize = (11 + Math.random() * 14) + 'px';
-    sf.style.animationDuration = (5 + Math.random() * 7) + 's';
-    sf.style.animationDelay = (Math.random() * 10) + 's';
-    document.body.appendChild(sf);
+    const delay = Math.random() * 10;
+    setTimeout(() => {
+      const sf = document.createElement('div');
+      sf.className = 'snowflake';
+      sf.textContent = '❄';
+      sf.style.left = (Math.random() * 100) + 'vw';
+      sf.style.fontSize = (11 + Math.random() * 14) + 'px';
+      sf.style.animationDuration = (5 + Math.random() * 7) + 's';
+      document.body.appendChild(sf);
+    }, delay * 1000);
   }
 })();
 </script>
