@@ -26,7 +26,11 @@ h1 {
   font-size: 19px;
   line-height: 1.6;
 }
-#current .black { color: #e8e8e8; }
+#current .heart   { color: #ff5555; }
+#current .diamond { color: #ff8800; }
+#current .spade   { color: #5588ff; }
+#current .club    { color: #44ee77; }
+#current .notrump { color: #e8e8e8; }
 .grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -44,8 +48,11 @@ button {
 button:disabled {
   opacity: 0.18;
 }
-.red { color: #d62828; }
-.black { color: #222; }
+.heart   { color: #cc1111; }
+.diamond { color: #cc5500; }
+.spade   { color: #1144bb; }
+.club    { color: #007722; }
+.notrump { color: #222; }
 #notes {
   display: none;
   background: #293d33;
@@ -54,8 +61,11 @@ button:disabled {
   margin-top: 20px;
 }
 #notes h2 { text-align: center; }
-#notes .red { color: #ff5c5c; }
-#notes .black { color: #777; }
+#notes .heart   { color: #ff5555; }
+#notes .diamond { color: #ff8800; }
+#notes .spade   { color: #5588ff; }
+#notes .club    { color: #44ee77; }
+#notes .notrump { color: #ffffff; }
 #noteText {
   min-height: 60px;
   white-space: pre-wrap;
@@ -282,12 +292,17 @@ notes["1C-2F"] = "Risposta a 1♥\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
 notes["1C-2Q"] = "Risposta a 1♥\n\nho 12+h, 4+♦\n2-su-1: Forzante Manche";
 notes["1C-2C"] = "Appoggio a 2♥\n\nFit 3-5 trovato\n\nho 5-9h, 3+♥\nlimitativo";
 notes["1C-2N"] = "Risposta a 1♥\n\nho 11h, bilanciata\nnessun fit nei nobili\ninvitante";
-notes["1C-3C"] = "Risposta a 1♥\n\nho 10-11h, 3+♥ (fit)\ninvitante";
+notes["1C-3C"] = "Appoggio a 3♥\n\nFit 3-5 trovato\n\nho 10-11h, 3+♥\ninvitante";
+notes["1C-3C-P"] = "Passo a 3♥\n\nha 12-13h\nminima: la manche non c'è";
+notes["1C-3C-4C"] = "Manche a 4♥\n\nha 14+h\naccetta l'invito";
 notes["1C-3N"] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei nobili";
 notes["1C-4C"] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
 
 // --- Risposte a 1♠ ---
 notes["1P-2P"] = "Appoggio a 2♠\n\nFit 3-5 trovato\n\nho 5-9h, 3+♠\nlimitativo";
+notes["1P-3P"] = "Appoggio a 3♠\n\nFit 3-5 trovato\n\nho 10-11h, 3+♠\ninvitante";
+notes["1P-3P-P"] = "Passo a 3♠\n\nha 12-13h\nminima: la manche non c'è";
+notes["1P-3P-4P"] = "Manche a 4♠\n\nha 14+h\naccetta l'invito";
 
 // --- Risposte a 1♣ ---
 notes["1F-2F"] = "Colore nuovo a 2♣\n\nho 12+h, 4+♣\nnon è un appoggio (1♣ può essere corto)";
@@ -367,8 +382,10 @@ notes["1C-P"] = "Passo a 1♥\n\nho 0-4h senza asso";
 function suitize(text) {
   return text
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/[♥♦]/g, m => `<span class="red">${m}</span>`)
-    .replace(/[♠♣]/g, m => `<span class="black">${m}</span>`);
+    .replace(/♥/g, `<span class="heart">♥</span>`)
+    .replace(/♦/g, `<span class="diamond">♦</span>`)
+    .replace(/♠/g, `<span class="spade">♠</span>`)
+    .replace(/♣/g, `<span class="club">♣</span>`);
 }
 
 // Nota di default per le sequenze non ancora codificate
@@ -396,11 +413,11 @@ function lookup(indices) {
 }
 
 const suits = [
-  {name:"♣", color:"black"},
-  {name:"♦", color:"red"},
-  {name:"♥", color:"red"},
-  {name:"♠", color:"black"},
-  {name:"NT", color:"black"}
+  {name:"♣", color:"club"},
+  {name:"♦", color:"diamond"},
+  {name:"♥", color:"heart"},
+  {name:"♠", color:"spade"},
+  {name:"NT", color:"notrump"}
 ];
 
 const bids = [];
