@@ -92,10 +92,27 @@ button:disabled {
   align-items: stretch;
 }
 .pass {
-  grid-column: span 3;
+  grid-column: span 2;
   background: #555;
   color: white;
   align-self: stretch;
+}
+.small-opp {
+  grid-column: span 1;
+  align-self: stretch;
+  background: #9a7d00;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.small-opp.active {
+  background: #f0c000;
+  color: #000;
+}
+.opp-mode button:not(:disabled) {
+  background: #c8a000 !important;
+  color: #000 !important;
 }
 .small-undo {
   grid-column: span 1;
@@ -145,6 +162,7 @@ button:disabled {
 <div class="grid" id="grid"></div>
 <div class="bottom-row" id="bottomRow">
   <button class="small-undo" onclick="undoLast()">←</button>
+  <button id="oppBtn" class="small-opp" onclick="toggleOpponent()">!</button>
   <button id="passBtn" class="pass" onclick="selectBid(PASS)">Passo</button>
   <button class="small-reset" onclick="resetAuction()">↺</button>
 </div>
@@ -162,6 +180,7 @@ button:disabled {
 
 <script>
 const PASS = 35;
+const OPPONENT_OFFSET = 100;
 const TOKENS = ["F", "Q", "C", "P", "N"]; // Fiori, Quadri, Cuori, Picche, No Trump
 
 // Chiave testuale di una sequenza: "1C", "1C-1P", "1C-P-2C"...
@@ -344,7 +363,13 @@ function suitize(text) {
 const defaultNote = key => `Sequenza ${key}\n\nnessuna nota ancora inserita`;
 
 function token(i) {
-  return i === PASS ? "P" : (Math.floor(i / 5) + 1) + TOKENS[i % 5];
+  if (i === PASS) return "P";
+  if (i === PASS + OPPONENT_OFFSET) return "XP";
+  if (i >= OPPONENT_OFFSET) {
+    const j = i - OPPONENT_OFFSET;
+    return "X" + (Math.floor(j / 5) + 1) + TOKENS[j % 5];
+  }
+  return (Math.floor(i / 5) + 1) + TOKENS[i % 5];
 }
 
 function seqKey(indices) {
@@ -375,10 +400,13 @@ for (let level = 1; level <= 7; level++) {
 
 let history = JSON.parse(localStorage.getItem("bidHistory") ?? "[]");
 let selected = null;
+let awaitingOpponent = false;
 
 function getHighest() {
-  const realBids = history.filter(i => i !== PASS);
-  return realBids.length > 0 ? realBids[realBids.length - 1] : -1;
+  const realBids = history.filter(i => i !== PASS && i !== PASS + OPPONENT_OFFSET);
+  if (realBids.length === 0) return -1;
+  const last = realBids[realBids.length - 1];
+  return last >= OPPONENT_OFFSET ? last - OPPONENT_OFFSET : last;
 }
 
 function render() {
@@ -386,6 +414,7 @@ function render() {
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
 
+  grid.className = awaitingOpponent ? "opp-mode" : "";
   bids.forEach((bid, index) => {
     const button = document.createElement("button");
     button.textContent = bid.label;
@@ -399,19 +428,31 @@ function render() {
   if (history.length === 0) {
     current.innerHTML = "Nessuna licita effettuata";
   } else {
-    current.innerHTML = history.map(i =>
-      i === PASS
-        ? `<span style="color:#aaa">Passo</span>`
-        : `<span class="${bids[i].color}">${bids[i].label}</span>`
-    ).join(" &rarr; ");
+    let seq = history.map(i => {
+      if (i === PASS) return `<span style="color:#aaa">Passo</span>`;
+      if (i === PASS + OPPONENT_OFFSET) return `<span style="background:#c8a000;color:#000;border-radius:4px;padding:1px 5px">Passo</span>`;
+      if (i >= OPPONENT_OFFSET) return `<span style="background:#c8a000;color:#000;border-radius:4px;padding:1px 5px">${bids[i - OPPONENT_OFFSET].label}</span>`;
+      return `<span class="${bids[i].color}">${bids[i].label}</span>`;
+    }).join(" &rarr; ");
+    if (awaitingOpponent) {
+      if (seq) seq += " &rarr; ";
+      seq += `<span style="color:#f0c000;font-style:italic">intervento avversario in corso</span>`;
+    }
+    current.innerHTML = seq;
   }
 }
 
 function selectBid(index) {
-  selected = index;
-  const label = index === PASS ? "Passo" : "Licita " + bids[index].label;
+  const effectiveIndex = awaitingOpponent
+    ? (index === PASS ? PASS + OPPONENT_OFFSET : index + OPPONENT_OFFSET)
+    : index;
+  selected = effectiveIndex;
+  const isOpp = awaitingOpponent;
+  const label = isOpp
+    ? "Intervento: " + (index === PASS ? "Passo" : bids[index].label)
+    : (index === PASS ? "Passo" : "Licita " + bids[index].label);
   document.getElementById("selected").innerHTML = suitize(label);
-  const seq = [...history, index];
+  const seq = [...history, effectiveIndex];
   document.getElementById("noteText").innerHTML =
     suitize(lookup(seq) || defaultNote(seqKey(seq)));
 
@@ -421,7 +462,12 @@ function selectBid(index) {
   for (let i = history.length - 1; i >= 0; i--) {
     const note = lookup(history.slice(0, i + 1));
     if (!note) continue;
-    const bidLabel = history[i] === PASS ? "Passo" : bids[history[i]].label;
+    const hi = history[i];
+    let bidLabel;
+    if (hi === PASS) bidLabel = "Passo";
+    else if (hi === PASS + OPPONENT_OFFSET) bidLabel = "Passo (avv.)";
+    else if (hi >= OPPONENT_OFFSET) bidLabel = bids[hi - OPPONENT_OFFSET].label + " (avv.)";
+    else bidLabel = bids[hi].label;
     const div = document.createElement("div");
     div.className = "history-note";
     div.innerHTML = `<span class="history-note-label">${suitize(bidLabel)}</span>${suitize(note)}`;
@@ -443,6 +489,10 @@ function cancel() {
 function confirmBid() {
   history.push(selected);
   localStorage.setItem("bidHistory", JSON.stringify(history));
+  if (awaitingOpponent) {
+    awaitingOpponent = false;
+    document.getElementById('oppBtn').classList.remove('active');
+  }
   cancel();
   render();
 }
@@ -454,8 +504,15 @@ function undoLast() {
   render();
 }
 
+function toggleOpponent() {
+  awaitingOpponent = !awaitingOpponent;
+  document.getElementById('oppBtn').classList.toggle('active', awaitingOpponent);
+}
+
 function resetAuction() {
   history = [];
+  awaitingOpponent = false;
+  document.getElementById('oppBtn').classList.remove('active');
   localStorage.removeItem("bidHistory");
   cancel();
   render();
