@@ -26,7 +26,7 @@ h1 {
   font-size: 19px;
   line-height: 1.6;
 }
-#current .black { color: #777; }
+#current .black { color: #e8e8e8; }
 .grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -198,6 +198,11 @@ notes["1C"] = "Apertura 1♥\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♥, 4-�
 notes["1P"] = "Apertura 1♠\n\nha 12-20h (non 15-17h bilanciata)\nha 5+♠, 5-♥";
 notes["1N"] = "Apertura 1NT\n\nha 15-17h, bilanciata";
 
+notes["1F-P"] = "Passo a 1♣\n\nho 0-4h senza asso";
+notes["1Q-P"] = "Passo a 1♦\n\nho 0-4h senza asso";
+notes["1C-P"] = "Passo a 1♥\n\nho 0-4h senza asso";
+notes["1P-P"] = "Passo a 1♠\n\nho 0-4h senza asso";
+
 notes["2F"] = "Apertura 2♣\n\nha 21+h\nambigua: può essere bilanciata fortissima (23+h)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+h)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare";
 notes["2Q"] = "Apertura 2♦\n\nha 21+h, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare";
 notes["2C"] = "Apertura 2♥\n\nha 21+h, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare";
@@ -268,17 +273,24 @@ notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥, 5+h\n1-su-1: forzante";
 notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠, 5+h\n1-su-1: forzante";
 notes["1Q-1N"] = "Risposta a 1♦\n\nho 5-10h\nnessun 4+♥, nessun 4+♠\nnon forzante";
 notes["1Q-2F"] = "Risposta a 1♦\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
+notes["1Q-2Q"] = "Appoggio a 2♦\n\nFit 4-5 trovato\n\nho 5-9h, 4+♦\nlimitativo";
 
 // --- Risposte a 1♥ ---
 notes["1C-1P"] = "Risposta a 1♥\n\nho 4+♠, 5+h\n1-su-1: forzante";
 notes["1C-1N"] = "Risposta a 1♥\n\nho 5-10h\nnessun fit a ♥ (meno di 3♥), nessun 4+♠";
 notes["1C-2F"] = "Risposta a 1♥\n\nho 12+h, 4+♣\n2-su-1: Forzante Manche";
 notes["1C-2Q"] = "Risposta a 1♥\n\nho 12+h, 4+♦\n2-su-1: Forzante Manche";
-notes["1C-2C"] = "Risposta a 1♥\n\nho 5-9h, 3+♥ (fit)\nlimitativa";
+notes["1C-2C"] = "Appoggio a 2♥\n\nFit 3-5 trovato\n\nho 5-9h, 3+♥\nlimitativo";
 notes["1C-2N"] = "Risposta a 1♥\n\nho 11h, bilanciata\nnessun fit nei nobili\ninvitante";
 notes["1C-3C"] = "Risposta a 1♥\n\nho 10-11h, 3+♥ (fit)\ninvitante";
 notes["1C-3N"] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei nobili";
 notes["1C-4C"] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
+
+// --- Risposte a 1♠ ---
+notes["1P-2P"] = "Appoggio a 2♠\n\nFit 3-5 trovato\n\nho 5-9h, 3+♠\nlimitativo";
+
+// --- Risposte a 1♣ ---
+notes["1F-2F"] = "Colore nuovo a 2♣\n\nho 12+h, 4+♣\nnon è un appoggio (1♣ può essere corto)";
 
 // --- Risposte facili a 1NT ---
 notes["1N-2Q"] = "Risposta a 1NT\n\nho 5+♦, 0-8h (non abbiamo 24h in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva: l'apertore passa";
