@@ -150,10 +150,6 @@ button:disabled {
   color: white;
   font-size: 15px;
 }
-@keyframes fall {
-  0%   { transform: translateY(-30px) rotate(0deg); opacity: 0.8; }
-  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
-}
 #legendOverlay {
   display: none;
   position: fixed;
@@ -216,9 +212,9 @@ button:disabled {
   position: fixed;
   color: #cce8ff;
   pointer-events: none;
-  animation: fall linear infinite;
   z-index: 999;
   user-select: none;
+  opacity: 0.7;
 }
 </style>
 </head>
@@ -377,6 +373,7 @@ notes["1P-3P"] = "Appoggio a 3♠\n\nFit 3-5 trovato\n\nho 10-11pt, 3+♠\ninvit
 notes["1P-3P-P"] = "Passo a 3♠\n\nha 12-13pt\nminima: la manche non c'è";
 notes["1P-3P-4P"] = "Manche a 4♠\n\nha 14+pt\naccetta l'invito";
 notes["1P-4P"] = "Appoggio a 4♠\n\nFit 4+ trovato\n\nho 11-pt rivalutata, sbilanciata\n4+♠, capacità di taglio dal lato di atout corto\nconclusiva";
+notes["1P-1N"] = "Risposta a 1♠\n\nho 2-♠, 5-10pt\nlimitativa";
 notes["1P-2F"] = "Risposta a 1♠\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
 notes["1P-2Q"] = "Risposta a 1♠\n\nho 12+pt, 4+♦\n2-su-1: Forzante Manche";
 notes["1P-2C"] = "Risposta a 1♠\n\nho 12+pt, 4+♥\n2-su-1: Forzante Manche";
@@ -385,6 +382,7 @@ notes["1P-2C"] = "Risposta a 1♠\n\nho 12+pt, 4+♥\n2-su-1: Forzante Manche";
 notes["1F-2Q"] = "salto";
 notes["1F-2C"] = "salto";
 notes["1F-2P"] = "salto";
+notes["1F-1N"] = "Risposta a 1♣\n\nho 3-♠, 3-♥, 4-♦, 5-10pt\nlimitativa";
 notes["1F-1Q"] = "Risposta a 1♣\n\nho 5+♦ (regola 45♠♥♦♣), 5-11pt\n1-su-1: forzante";
 notes["1F-1C"] = "Risposta a 1♣\n\nho 4+♥ (regola 45♠♥♦♣), 5-11pt\n1-su-1: forzante";
 notes["1F-1P"] = "Risposta a 1♣\n\nho 4+♠ (regola 45♠♥♦♣), 5-11pt\n1-su-1: forzante";
@@ -646,17 +644,14 @@ render();
 
 
 (function() {
-  for (let i = 0; i < 14; i++) {
-    const delay = Math.random() * 10;
-    setTimeout(() => {
-      const sf = document.createElement('div');
-      sf.className = 'snowflake';
-      sf.textContent = '❄';
-      sf.style.left = (Math.random() * 100) + 'vw';
-      sf.style.fontSize = (11 + Math.random() * 14) + 'px';
-      sf.style.animationDuration = (5 + Math.random() * 7) + 's';
-      document.body.appendChild(sf);
-    }, delay * 1000);
+  for (let i = 0; i < 20; i++) {
+    const sf = document.createElement('div');
+    sf.className = 'snowflake';
+    sf.textContent = '❄';
+    sf.style.left = (Math.random() * 100) + 'vw';
+    sf.style.top = (Math.random() * 100) + 'vh';
+    sf.style.fontSize = (10 + Math.random() * 16) + 'px';
+    document.body.appendChild(sf);
   }
 })();
 </script>
