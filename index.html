@@ -296,13 +296,14 @@ notes["1C-3C"] = "Appoggio a 3♥\n\nFit 3-5 trovato\n\nho 10-11h, 3+♥\ninvita
 notes["1C-3C-P"] = "Passo a 3♥\n\nha 12-13h\nminima: la manche non c'è";
 notes["1C-3C-4C"] = "Manche a 4♥\n\nha 14+h\naccetta l'invito";
 notes["1C-3N"] = "Risposta a 1♥\n\nho 12-15h, bilanciata\nnessun fit nei nobili";
-notes["1C-4C"] = "Risposta a 1♥\n\nho 4+♥ con singolo o chicane\noppure ho 5+♥\nmax 11h (rivalutata con Legge di Rivalutazione)";
+notes["1C-4C"] = "Appoggio a 4♥\n\nFit 4+ trovato\n\nho 11-h rivalutata, sbilanciata\n4+♥, capacità di taglio dal lato di atout corto\nconclusiva";
 
 // --- Risposte a 1♠ ---
 notes["1P-2P"] = "Appoggio a 2♠\n\nFit 3-5 trovato\n\nho 5-9h, 3+♠\nlimitativo";
 notes["1P-3P"] = "Appoggio a 3♠\n\nFit 3-5 trovato\n\nho 10-11h, 3+♠\ninvitante";
 notes["1P-3P-P"] = "Passo a 3♠\n\nha 12-13h\nminima: la manche non c'è";
 notes["1P-3P-4P"] = "Manche a 4♠\n\nha 14+h\naccetta l'invito";
+notes["1P-4P"] = "Appoggio a 4♠\n\nFit 4+ trovato\n\nho 11-h rivalutata, sbilanciata\n4+♠, capacità di taglio dal lato di atout corto\nconclusiva";
 
 // --- Risposte a 1♣ ---
 notes["1F-2F"] = "Colore nuovo a 2♣\n\nho 12+h, 4+♣\nnon è un appoggio (1♣ può essere corto)";
@@ -382,6 +383,10 @@ notes["1C-P"] = "Passo a 1♥\n\nho 0-4h senza asso";
 function suitize(text) {
   return text
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/(\d+[-+]?\d*)♥/g, (_, n) => `<span class="heart">${n}♥</span>`)
+    .replace(/(\d+[-+]?\d*)♦/g, (_, n) => `<span class="diamond">${n}♦</span>`)
+    .replace(/(\d+[-+]?\d*)♠/g, (_, n) => `<span class="spade">${n}♠</span>`)
+    .replace(/(\d+[-+]?\d*)♣/g, (_, n) => `<span class="club">${n}♣</span>`)
     .replace(/♥/g, `<span class="heart">♥</span>`)
     .replace(/♦/g, `<span class="diamond">♦</span>`)
     .replace(/♠/g, `<span class="spade">♠</span>`)
