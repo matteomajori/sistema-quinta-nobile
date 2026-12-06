@@ -26,7 +26,7 @@ h1 {
   font-size: 19px;
   line-height: 1.6;
 }
-#current .black { color: #e8e8e8; }
+#current .black { color: #777; }
 .grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -55,7 +55,7 @@ button:disabled {
 }
 #notes h2 { text-align: center; }
 #notes .red { color: #ff5c5c; }
-#notes .black { color: #888; }
+#notes .black { color: #777; }
 #noteText {
   min-height: 60px;
   white-space: pre-wrap;
@@ -430,8 +430,8 @@ function render() {
   } else {
     let seq = history.map(i => {
       if (i === PASS) return `<span style="color:#aaa">Passo</span>`;
-      if (i === PASS + OPPONENT_OFFSET) return `<span style="background:#c8a000;color:#000;border-radius:4px;padding:1px 5px">Passo</span>`;
-      if (i >= OPPONENT_OFFSET) return `<span style="background:#c8a000;color:#000;border-radius:4px;padding:1px 5px">${bids[i - OPPONENT_OFFSET].label}</span>`;
+      if (i === PASS + OPPONENT_OFFSET) return `<span style="color:#f0c000">Passo</span>`;
+      if (i >= OPPONENT_OFFSET) return `<span style="color:#f0c000">${bids[i - OPPONENT_OFFSET].label}</span>`;
       return `<span class="${bids[i].color}">${bids[i].label}</span>`;
     }).join(" &rarr; ");
     if (awaitingOpponent) {
