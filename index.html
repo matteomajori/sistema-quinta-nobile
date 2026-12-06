@@ -414,7 +414,7 @@ function render() {
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
 
-  grid.className = awaitingOpponent ? "opp-mode" : "";
+  grid.className = awaitingOpponent ? "grid opp-mode" : "grid";
   bids.forEach((bid, index) => {
     const button = document.createElement("button");
     button.textContent = bid.label;
