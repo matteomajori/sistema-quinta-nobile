@@ -221,9 +221,9 @@ button:disabled {
       <div class="legend-key">regola del colore</div>con due colori quinti inizia dal più alto di rango
 con un colore lungo e uno quarto inizia dal lungo
 con due colori quarti inizia dal più basso di rango</div>
-      <div class="legend-key">regola ripetizione del colore di apertura</div>con due colori quinti inizia dal più alto di rango
-con un colore lungo e uno quarto inizia dal lungo
-con due colori quarti inizia dal più basso di rango</div>
+      <div class="legend-key">regola ripetizione del colore di apertura</div> ha una mano sbilanciata
+il colore è almeno quinto, ma 5332 avrebbe replicato 1NT
+il colore è sesto o quinto con un altro colore quarto non annunciabile</div>
 
     <button id="legendClose" onclick="toggleLegend()">Chiudi</button>
   </div>
@@ -344,7 +344,7 @@ for (const t of ["F","Q","C","P","N"]) {
 }
 
 // --- Risposte a 1♦ ---
-notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥, 5+pt\n1-su-1: forzante";
+notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥ (regola del colore), 5+pt\n1-su-1: forzante";
 notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠, 5+pt\n1-su-1: forzante";
 notes["1Q-1N"] = "Risposta a 1♦\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
 notes["1Q-2F"] = "Risposta a 1♦\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
@@ -353,7 +353,7 @@ notes["1Q-2C"] = "salto";
 notes["1Q-2P"] = "salto";
 notes["1Q-1P-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
 notes["1Q-1P-2F"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4+♣ (regola del colore)";
-notes["1Q-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 16-20pt (rovescio)\nha 6+♦ o 5♦,4♥ (regola ripetizione del colore di apertura)";
+notes["1Q-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 16-20pt (rovescio)\nha 6+♦ oppure 5♦,4♥ (regola ripetizione del colore di apertura)";
 notes["1Q-1P-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
 notes["1Q-1P-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♠ (fit)";
 notes["1Q-1C-1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
