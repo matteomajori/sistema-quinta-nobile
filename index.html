@@ -218,7 +218,7 @@ button:disabled {
   <div id="legendBox">
     <h3>Legenda</h3>
     <div class="legend-entry">
-      <div class="legend-key">regola 45<span class="spade">♠</span><span class="heart">♥</span><span class="diamond">♦</span><span class="club">♣</span></div>con due colori quinti inizia dal più alto di rango
+      <div class="legend-key">regola del colore</div>con due colori quinti inizia dal più alto di rango
 con un colore lungo e uno quarto inizia dal lungo
 con due colori quarti inizia dal più basso di rango</div>
     <button id="legendClose" onclick="toggleLegend()">Chiudi</button>
@@ -271,10 +271,10 @@ notes["1Q-P"] = "Passo a 1♦\n\nho 0-4pt senza asso";
 notes["1C-P"] = "Passo a 1♥\n\nho 0-4pt senza asso";
 notes["1P-P"] = "Passo a 1♠\n\nho 0-4pt senza asso";
 
-notes["2F"] = "Apertura 2♣\n\nha 21+pt\nambigua: può essere bilanciata fortissima (23+pt)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+pt)\n  replica a colore → conferma le ♣\n\nIl rispondente non può passare";
-notes["2Q"] = "Apertura 2♦\n\nha 21+pt, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nIl rispondente non può passare";
-notes["2C"] = "Apertura 2♥\n\nha 21+pt, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nIl rispondente non può passare";
-notes["2P"] = "Apertura 2♠\n\nha 21+pt, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nIl rispondente non può passare";
+notes["2F"] = "Apertura 2♣\n\nha 21+pt\nambigua: può essere bilanciata fortissima (23+pt)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+pt)\n  replica a colore → conferma le ♣\n\nforzante";
+notes["2Q"] = "Apertura 2♦\n\nha 21+pt, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nforzante";
+notes["2C"] = "Apertura 2♥\n\nha 21+pt, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nforzante";
+notes["2P"] = "Apertura 2♠\n\nha 21+pt, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nforzante";
 notes["2N"] = "Apertura 2NT\n\nha 20-22pt, bilanciata";
 notes["2N-P"] = "Passo a 2NT\n\nho 0-2pt";
 notes["2N-3N"] = "ho 4-11pt, bilanciata";
@@ -384,9 +384,9 @@ notes["1F-2Q"] = "salto";
 notes["1F-2C"] = "salto";
 notes["1F-2P"] = "salto";
 notes["1F-1N"] = "Risposta a 1♣\n\nho 3-♠, 3-♥, 4-♦, 5-10pt\nlimitativa";
-notes["1F-1Q"] = "Risposta a 1♣\n\nho 5+♦ (regola 45♠♥♦♣), 5+pt\n1-su-1: forzante";
-notes["1F-1C"] = "Risposta a 1♣\n\nho 4+♥ (regola 45♠♥♦♣), 5+pt\n1-su-1: forzante";
-notes["1F-1P"] = "Risposta a 1♣\n\nho 4+♠ (regola 45♠♥♦♣), 5+pt\n1-su-1: forzante";
+notes["1F-1Q"] = "Risposta a 1♣\n\nho 5+♦ (regola del colore), 5+pt\n1-su-1: forzante";
+notes["1F-1C"] = "Risposta a 1♣\n\nho 4+♥ (regola del colore), 5+pt\n1-su-1: forzante";
+notes["1F-1P"] = "Risposta a 1♣\n\nho 4+♠ (regola del colore), 5+pt\n1-su-1: forzante";
 notes["1F-2F"] = "Colore nuovo a 2♣\n\nho 12+pt, 4+♣\nnon è un appoggio (1♣ può essere corto)";
 
 // --- Risposte facili a 1NT ---
