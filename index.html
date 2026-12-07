@@ -265,9 +265,9 @@ const barrage = (n, s, extra = "") =>
 
 // --- Aperture ---
 notes["1F"] = "Apertura 1♣\n\nBilanciata (12-14pt o 18-20pt):\n ha 4-♠, 4-♥, 3-♦ \n e 3+♣ oppure la 4♠4♥3♦2♣\n\nSbilanciata (12-20pt):\n ha ♣ seme più lungo\n oppure la 4♠4♥1♦4♣";
-notes["1Q"] = "Apertura 1♦\n\nha 12-20pt (non 15-17pt bilanciata)\nha 4+♦, 4-♥, 4-♠";
-notes["1C"] = "Apertura 1♥\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♥, 4-♠";
-notes["1P"] = "Apertura 1♠\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♠, 5-♥";
+notes["1Q"] = "Apertura 1♦\n\nha 12-20pt (non 15-17pt bilanciata)\nha 4+♦/*, 4-♥, 4-♠*/ (regola del colore)";
+notes["1C"] = "Apertura 1♥\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♥/*, 4-♠*/ (regola del colore)";
+notes["1P"] = "Apertura 1♠\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♠/*, 5-♥*/ (regola del colore)";
 notes["1N"] = "Apertura 1NT\n\nha 15-17pt, bilanciata";
 
 notes["1F-P"] = "Passo a 1♣\n\nho 0-4pt senza asso";
@@ -345,7 +345,7 @@ for (const t of ["F","Q","C","P","N"]) {
 
 // --- Risposte a 1♦ ---
 notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠, 5+pt\n1-su-1: forzante";
+notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠ (regola del colore), 5+pt\n1-su-1: forzante";
 notes["1Q-1N"] = "Risposta a 1♦\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
 notes["1Q-2F"] = "Risposta a 1♦\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
 notes["1Q-2Q"] = "Appoggio a 2♦\n\nFit 4-5 trovato\n\nho 5-9pt, 4+♦\nlimitativa";
@@ -356,6 +356,8 @@ notes["1Q-1P-2F"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4+�
 notes["1Q-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 6+♦ o 5♦,4♥ {?o 5♦,4♠} (regola ripetizione del colore di apertura)";
 notes["1Q-1P-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
 notes["1Q-1P-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♠ (fit)";
+notes["1Q-1P-3P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-18pt (rovescio minimo)\nha 3+♠ (fit)";
+notes["1Q-1P-4P"] = "Ridichiarazione dopo 1-su-1\n\nHa 19-20pt (rovescio massimo)\nha 3+♠ (fit)";
 notes["1Q-1C-1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
 notes["1Q-1C-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
 notes["1Q-1C-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola del colore)";
