@@ -542,6 +542,25 @@ function lookup(indices) {
   return notes[k] || notes[btoa(k)] || null;
 }
 
+/*
+// GENERALIZZAZIONE FUTURA: appoggio a 2♠ per qualsiasi *-1P-2P
+function lookupWithGeneralization(indices) {
+  const k = seqKey(indices);
+  if (notes[k]) return notes[k];
+  if (notes[btoa(k)]) return notes[btoa(k)];
+  // Match *-1P-2P (anche solo 1P-2P)
+  if (k.endsWith("-1P-2P") || k === "1P-2P") {
+    const prefix = k.replace(/-1P-2P$/, "");
+    const depth = prefix ? prefix.split("-").length : 0;
+    // depth pari (0,2,4...) = rispondente -> "ho"
+    // depth dispari (1,3...) = dichiarante -> "ha"
+    const verb = depth % 2 === 0 ? "ho" : "ha";
+    return `Appoggio a 2♠\n\n${verb} 6-9pt, 3+♠\nlimitativa`;
+  }
+  return null;
+}
+*/
+
 const suits = [
   {name:"♣", color:"club"},
   {name:"♦", color:"diamond"},
