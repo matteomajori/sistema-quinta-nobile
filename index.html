@@ -756,50 +756,47 @@ function cancel() {
   document.getElementById("bottomRow").style.display = "grid";
 }
 
-function confirmBid() {
-  history.push(selected);
-  localStorage.setItem("bidHistory", JSON.stringify(history));
+// Ricalcola lo stato speciale del pulsante dall'ULTIMA licita registrata:
+// Contro avversario -> XX verde (nostro Surcontro possibile);
+// intervento avversario di livello -> X verde (nostro Contro possibile);
+// qualsiasi altra cosa -> pulsante neutro !.
+// Usata dopo ogni conferma, dopo undoLast e al caricamento pagina,
+// cosi' lo stato resta coerente anche annullando licite con la freccettina.
+function refreshSpecialStateFromHistory() {
+  const last = history[history.length - 1];
+  awaitingOpponent = false;
+  awaitingDouble = false;
+  awaitingRedouble = false;
+  awaitingOurDouble = false;
+  awaitingOpponentRedouble = false;
   const btn = document.getElementById('oppBtn');
-  if (selected === OPPONENT_DOUBLE) {
-    // Appena confermato il Contro dell'avversario:
-    // il pulsante diventa XX (verde), per il nostro Surcontro possibile
-    awaitingOpponent = false;
-    awaitingDouble = false;
-    awaitingOurDouble = false;
-    awaitingOpponentRedouble = false;
+  if (last === OPPONENT_DOUBLE) {
     awaitingRedouble = true;
     btn.textContent = 'XX';
     btn.classList.remove('active');
     btn.classList.add('redouble');
   } else if (
-    selected >= OPPONENT_OFFSET &&
-    selected !== PASS + OPPONENT_OFFSET &&
-    selected !== OPPONENT_DOUBLE &&
-    selected !== OPPONENT_REDOUBLE &&
-    selected !== OUR_DOUBLE &&
-    selected !== OUR_REDOUBLE
+    last !== undefined &&
+    last >= OPPONENT_OFFSET &&
+    last !== PASS + OPPONENT_OFFSET &&
+    last !== OPPONENT_REDOUBLE &&
+    last !== OUR_DOUBLE &&
+    last !== OUR_REDOUBLE
   ) {
-    // Appena confermato un intervento avversario di livello (es. X2P):
-    // il pulsante ! diventa X, per il nostro Contro possibile
-    awaitingOpponent = false;
-    awaitingDouble = false;
-    awaitingRedouble = false;
-    awaitingOpponentRedouble = false;
     awaitingOurDouble = true;
     btn.textContent = 'X';
     btn.classList.remove('active');
     btn.classList.add('redouble');
   } else {
-    // Qualsiasi altra conferma (licita propria, Passo, Passo/Contro/Surcontro
-    // avversario): azzera gli stati speciali e riporta il pulsante a !
-    awaitingOpponent = false;
-    awaitingDouble = false;
-    awaitingRedouble = false;
-    awaitingOurDouble = false;
-    awaitingOpponentRedouble = false;
-    btn.classList.remove('active', 'redouble');
     btn.textContent = '!';
+    btn.classList.remove('active', 'redouble');
   }
+}
+
+function confirmBid() {
+  history.push(selected);
+  localStorage.setItem("bidHistory", JSON.stringify(history));
+  refreshSpecialStateFromHistory();
   cancel();
   render();
 }
@@ -808,14 +805,7 @@ function undoLast() {
   if (history.length === 0) return;
   history.pop();
   localStorage.setItem("bidHistory", JSON.stringify(history));
-  awaitingOpponent = false;
-  awaitingDouble = false;
-  awaitingRedouble = false;
-  awaitingOurDouble = false;
-  awaitingOpponentRedouble = false;
-  const btn = document.getElementById('oppBtn');
-  btn.classList.remove('active', 'redouble');
-  btn.textContent = '!';
+  refreshSpecialStateFromHistory();
   render();
 }
 
@@ -881,6 +871,7 @@ function resetAuction() {
   render();
 }
 
+refreshSpecialStateFromHistory();
 render();
 
 
