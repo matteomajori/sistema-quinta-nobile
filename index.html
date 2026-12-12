@@ -257,8 +257,10 @@ button:disabled {
 <script>
 const PASS = 35;
 const OPPONENT_OFFSET = 100;
-const OPPONENT_DOUBLE = OPPONENT_OFFSET + 200;  // XC – Contro
-const OPPONENT_REDOUBLE = OPPONENT_OFFSET + 201; // XS – Surcontro
+const OPPONENT_DOUBLE = OPPONENT_OFFSET + 200;  // XC – Contro dell'avversario (giallo)
+const OPPONENT_REDOUBLE = OPPONENT_OFFSET + 201; // XS – Surcontro dell'avversario (giallo)
+const OUR_DOUBLE = OPPONENT_OFFSET + 300;  // XC – nostro Contro (bianco; stesso token in chiave)
+const OUR_REDOUBLE = OPPONENT_OFFSET + 301; // XS – nostro Surcontro (bianco; stesso token in chiave)
 const TOKENS = ["F", "Q", "C", "P", "N"]; // Fiori, Quadri, Cuori, Picche, No Trump
 
 // Chiave testuale di una sequenza: "1C", "1C1P", "1CP2C"...
@@ -518,8 +520,8 @@ const defaultNote = key => `Sequenza ${key}\n\nnessuna nota ancora inserita`;
 function token(i) {
   if (i === PASS) return "P";
   if (i === PASS + OPPONENT_OFFSET) return "XP";
-  if (i === OPPONENT_DOUBLE) return "XC";
-  if (i === OPPONENT_REDOUBLE) return "XS";
+  if (i === OPPONENT_DOUBLE || i === OUR_DOUBLE) return "XC";
+  if (i === OPPONENT_REDOUBLE || i === OUR_REDOUBLE) return "XS";
   if (i >= OPPONENT_OFFSET) {
     const j = i - OPPONENT_OFFSET;
     return "X" + (Math.floor(j / 5) + 1) + TOKENS[j % 5];
@@ -587,12 +589,13 @@ let awaitingOpponent = false;
 let awaitingDouble = false; // true dopo il primo click su X: in attesa di contro o intervento
 let awaitingRedouble = false; // true dopo Contro avversario: in attesa di Surcontro (XX)
 let awaitingOurDouble = false; // true dopo intervento avversario di livello: possibile nostro Contro (pulsante X)
+let awaitingOpponentRedouble = false; // true dopo click su ! in seguito al nostro Contro: per l'avversario resta solo il Surcontro (XX giallo)
 
 function getHighest() {
   let highest = -1;
   for (const i of history) {
     if (i === PASS || i === PASS + OPPONENT_OFFSET) continue;
-    if (i === OPPONENT_DOUBLE || i === OPPONENT_REDOUBLE) continue;
+    if (i === OPPONENT_DOUBLE || i === OPPONENT_REDOUBLE || i === OUR_DOUBLE || i === OUR_REDOUBLE) continue;
     const idx = i >= OPPONENT_OFFSET ? i - OPPONENT_OFFSET : i;
     if (idx > highest) highest = idx;
   }
@@ -631,7 +634,9 @@ function render() {
       if (i === PASS) return `<span style="color:#aaa">Passo</span>`;
       if (i === PASS + OPPONENT_OFFSET) return `<span style="color:#f0c000">Passo</span>`;
       if (i === OPPONENT_DOUBLE) return `<span style="color:#f0c000">XC</span>`;
+      if (i === OUR_DOUBLE) return `<span style="color:#fff">XC</span>`;
       if (i === OPPONENT_REDOUBLE) return `<span style="color:#f0c000">XS</span>`;
+      if (i === OUR_REDOUBLE) return `<span style="color:#fff">XS</span>`;
       if (i >= OPPONENT_OFFSET) return `<span style="color:#f0c000">${bids[i - OPPONENT_OFFSET].label}</span>`;
       return `<span class="${bids[i].color}">${bids[i].label}</span>`;
     }).join(" &rarr; ");
@@ -686,7 +691,9 @@ function selectBid(index) {
     if (hi === PASS) bidLabel = "Passo";
     else if (hi === PASS + OPPONENT_OFFSET) bidLabel = "Passo (avv.)";
     else if (hi === OPPONENT_DOUBLE) bidLabel = "Contro (avv.)";
+    else if (hi === OUR_DOUBLE) bidLabel = "Contro";
     else if (hi === OPPONENT_REDOUBLE) bidLabel = "Surcontro (avv.)";
+    else if (hi === OUR_REDOUBLE) bidLabel = "Surcontro";
     else if (hi >= OPPONENT_OFFSET) bidLabel = bids[hi - OPPONENT_OFFSET].label + " (avv.)";
     else bidLabel = bids[hi].label;
     const div = document.createElement("div");
@@ -703,9 +710,10 @@ function selectBid(index) {
   if (awaitingOpponent) {
     awaitingOpponent = false;
     awaitingDouble = false;
+    awaitingOpponentRedouble = false;
     const btn = document.getElementById('oppBtn');
     btn.textContent = '!';
-    btn.classList.remove('active');
+    btn.classList.remove('active', 'redouble');
   }
 }
 
@@ -719,11 +727,12 @@ function cancel() {
 function confirmBid() {
   history.push(selected);
   localStorage.setItem("bidHistory", JSON.stringify(history));
-  if (awaitingOpponent || awaitingRedouble || awaitingOurDouble) {
+  if (awaitingOpponent || awaitingRedouble || awaitingOurDouble || awaitingOpponentRedouble) {
     awaitingOpponent = false;
     awaitingDouble = false;
     awaitingRedouble = false;
     awaitingOurDouble = false;
+    awaitingOpponentRedouble = false;
     const btn = document.getElementById('oppBtn');
     btn.classList.remove('active', 'redouble');
     btn.textContent = '!';
@@ -731,7 +740,9 @@ function confirmBid() {
     selected >= OPPONENT_OFFSET &&
     selected !== PASS + OPPONENT_OFFSET &&
     selected !== OPPONENT_DOUBLE &&
-    selected !== OPPONENT_REDOUBLE
+    selected !== OPPONENT_REDOUBLE &&
+    selected !== OUR_DOUBLE &&
+    selected !== OUR_REDOUBLE
   ) {
     // Appena confermato un intervento avversario di livello (es. X2P):
     // il pulsante ! diventa X, per il nostro Contro possibile
@@ -753,6 +764,7 @@ function undoLast() {
   awaitingDouble = false;
   awaitingRedouble = false;
   awaitingOurDouble = false;
+  awaitingOpponentRedouble = false;
   const btn = document.getElementById('oppBtn');
   btn.classList.remove('active', 'redouble');
   btn.textContent = '!';
@@ -769,17 +781,35 @@ function closeLegendIfOutside(e) {
 
 function toggleOpponent() {
   const btn = document.getElementById('oppBtn');
-  if (!awaitingOpponent && !awaitingRedouble && !awaitingOurDouble) {
-    // Primo click su !: entra in modalità intervento, mostra X
+  if (!awaitingOpponent && !awaitingRedouble && !awaitingOurDouble && !awaitingOpponentRedouble) {
+    // Primo click su !: entra in modalità intervento
     awaitingOpponent = true;
-    awaitingDouble = true;
-    btn.textContent = 'X';
-    btn.classList.add('active');
-    btn.classList.remove('redouble');
+    if (history[history.length - 1] === OUR_DOUBLE) {
+      // Dopo il nostro Contro: per l'avversario resta solo il Surcontro (XX giallo)
+      awaitingOpponentRedouble = true;
+      btn.textContent = 'XX';
+      btn.classList.add('active');
+      btn.classList.remove('redouble');
+    } else {
+      awaitingDouble = true;
+      btn.textContent = 'X';
+      btn.classList.add('active');
+      btn.classList.remove('redouble');
+    }
+    render();
+  } else if (awaitingOpponentRedouble) {
+    // Click su XX: Surcontro (XS) dell'avversario al nostro Contro (giallo)
+    history.push(OPPONENT_REDOUBLE);
+    localStorage.setItem("bidHistory", JSON.stringify(history));
+    awaitingOpponent = false;
+    awaitingOpponentRedouble = false;
+    btn.textContent = '!';
+    btn.classList.remove('active');
+    cancel();
     render();
   } else if (awaitingOurDouble) {
-    // Click su X dopo intervento avversario di livello: conferma il nostro Contro (XC)
-    history.push(OPPONENT_DOUBLE);
+    // Click su X dopo intervento avversario di livello: conferma il nostro Contro (XC, bianco)
+    history.push(OUR_DOUBLE);
     localStorage.setItem("bidHistory", JSON.stringify(history));
     awaitingOurDouble = false;
     btn.textContent = '!';
@@ -799,8 +829,8 @@ function toggleOpponent() {
     cancel();
     render();
   } else if (awaitingRedouble) {
-    // Click su XX: conferma Surcontro (XS) nostro
-    history.push(OPPONENT_REDOUBLE);
+    // Click su XX: conferma Surcontro (XS) nostro (bianco)
+    history.push(OUR_REDOUBLE);
     localStorage.setItem("bidHistory", JSON.stringify(history));
     awaitingRedouble = false;
     btn.textContent = '!';
@@ -822,6 +852,7 @@ function resetAuction() {
   awaitingDouble = false;
   awaitingRedouble = false;
   awaitingOurDouble = false;
+  awaitingOpponentRedouble = false;
   const btn = document.getElementById('oppBtn');
   btn.classList.remove('active', 'redouble');
   btn.textContent = '!';
