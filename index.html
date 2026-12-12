@@ -649,24 +649,9 @@ function render() {
 }
 
 function selectBid(index) {
-  // Se si era in attesa di Surcontro (XX) e si clicca una licite propria,
-  // esci dalla modalità e registra la licite normalmente
-  if (awaitingRedouble && index !== PASS) {
-    awaitingRedouble = false;
-    const btn = document.getElementById('oppBtn');
-    btn.classList.remove('redouble');
-    btn.textContent = '!';
-  }
-
-  // Se si era in attesa del nostro Contro (X dopo intervento avversario)
-  // e si clicca una licite propria/Passo, esci dalla modalità
-  if (awaitingOurDouble) {
-    awaitingOurDouble = false;
-    const btn = document.getElementById('oppBtn');
-    btn.classList.remove('redouble');
-    btn.textContent = '!';
-  }
-
+  // Gli stati speciali (awaiting*) NON vengono azzerati qui: restano intatti
+  // finche' l'utente non conferma (confirmBid). Se annulla con "Indietro",
+  // lo stato e il pulsante restano com'erano (niente doppi Contro/Surcontro).
   const effectiveIndex = awaitingOpponent
     ? (index === PASS ? PASS + OPPONENT_OFFSET : index + OPPONENT_OFFSET)
     : index;
@@ -706,15 +691,6 @@ function selectBid(index) {
   document.getElementById("grid").style.display = "none";
   document.getElementById("bottomRow").style.display = "none";
 
-  // Dopo un intervento avversario, esci dalla modalità e riporta il pulsante a !
-  if (awaitingOpponent) {
-    awaitingOpponent = false;
-    awaitingDouble = false;
-    awaitingOpponentRedouble = false;
-    const btn = document.getElementById('oppBtn');
-    btn.textContent = '!';
-    btn.classList.remove('active', 'redouble');
-  }
 }
 
 function cancel() {
@@ -727,16 +703,8 @@ function cancel() {
 function confirmBid() {
   history.push(selected);
   localStorage.setItem("bidHistory", JSON.stringify(history));
-  if (awaitingOpponent || awaitingRedouble || awaitingOurDouble || awaitingOpponentRedouble) {
-    awaitingOpponent = false;
-    awaitingDouble = false;
-    awaitingRedouble = false;
-    awaitingOurDouble = false;
-    awaitingOpponentRedouble = false;
-    const btn = document.getElementById('oppBtn');
-    btn.classList.remove('active', 'redouble');
-    btn.textContent = '!';
-  } else if (
+  const btn = document.getElementById('oppBtn');
+  if (
     selected >= OPPONENT_OFFSET &&
     selected !== PASS + OPPONENT_OFFSET &&
     selected !== OPPONENT_DOUBLE &&
@@ -746,11 +714,24 @@ function confirmBid() {
   ) {
     // Appena confermato un intervento avversario di livello (es. X2P):
     // il pulsante ! diventa X, per il nostro Contro possibile
+    awaitingOpponent = false;
+    awaitingDouble = false;
+    awaitingRedouble = false;
+    awaitingOpponentRedouble = false;
     awaitingOurDouble = true;
-    const btn = document.getElementById('oppBtn');
     btn.textContent = 'X';
     btn.classList.remove('active');
     btn.classList.add('redouble');
+  } else {
+    // Qualsiasi altra conferma (licita propria, Passo, Passo/Contro/Surcontro
+    // avversario): azzera gli stati speciali e riporta il pulsante a !
+    awaitingOpponent = false;
+    awaitingDouble = false;
+    awaitingRedouble = false;
+    awaitingOurDouble = false;
+    awaitingOpponentRedouble = false;
+    btn.classList.remove('active', 'redouble');
+    btn.textContent = '!';
   }
   cancel();
   render();
