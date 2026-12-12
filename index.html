@@ -126,8 +126,7 @@ button:disabled {
   color: #fff;
 }
 .opp-mode button:not(:disabled) {
-  background: #c8a000 !important;
-  color: #000 !important;
+  /* gestito inline in render(): giallo solo sulle licite selezionabili */
 }
 .small-undo {
   grid-column: span 1;
@@ -599,12 +598,21 @@ function render() {
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
 
-  grid.className = awaitingOpponent ? "grid opp-mode" : "grid";
+  grid.className = "grid";
   bids.forEach((bid, index) => {
     const button = document.createElement("button");
     button.textContent = bid.label;
     button.className = bid.color;
-    button.disabled = index <= highest;
+    const disabled = index <= highest;
+    button.disabled = disabled;
+    // Durante un intervento avversario in corso, colora di giallo solo le licite selezionabili (sopra l'ultima propria)
+    if (awaitingOpponent && !disabled) {
+      button.style.background = "#c8a000";
+      button.style.color = "#000";
+    } else {
+      button.style.background = "";
+      button.style.color = "";
+    }
     button.onclick = () => selectBid(index);
     grid.appendChild(button);
   });
@@ -732,6 +740,7 @@ function toggleOpponent() {
     btn.textContent = 'X';
     btn.classList.add('active');
     btn.classList.remove('redouble');
+    render();
   } else if (awaitingDouble) {
     // Secondo click su X: conferma Contro (XC) dell'avversario
     history.push(OPPONENT_DOUBLE);
