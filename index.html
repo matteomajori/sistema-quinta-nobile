@@ -121,6 +121,10 @@ button:disabled {
   background: #f0c000;
   color: #000;
 }
+.small-opp.redouble {
+  background: #4caf50;
+  color: #fff;
+}
 .opp-mode button:not(:disabled) {
   background: #c8a000 !important;
   color: #000 !important;
@@ -582,6 +586,7 @@ let history = JSON.parse(localStorage.getItem("bidHistory") ?? "[]");
 let selected = null;
 let awaitingOpponent = false;
 let awaitingDouble = false; // true dopo il primo click su X: in attesa di contro o intervento
+let awaitingRedouble = false; // true dopo Contro avversario: in attesa di Surcontro (XX)
 
 function getHighest() {
   const realBids = history.filter(i => i < OPPONENT_OFFSET && i !== PASS);
@@ -594,12 +599,13 @@ function render() {
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
 
-  grid.className = awaitingOpponent ? "grid opp-mode" : "grid";
+  const redoubleMode = awaitingRedouble;
+  grid.className = awaitingOpponent || redoubleMode ? "grid opp-mode" : "grid";
   bids.forEach((bid, index) => {
     const button = document.createElement("button");
     button.textContent = bid.label;
     button.className = bid.color;
-    button.disabled = index <= highest;
+    button.disabled = index <= highest || redoubleMode;
     button.onclick = () => selectBid(index);
     grid.appendChild(button);
   });
@@ -616,7 +622,10 @@ function render() {
       if (i >= OPPONENT_OFFSET) return `<span style="color:#f0c000">${bids[i - OPPONENT_OFFSET].label}</span>`;
       return `<span class="${bids[i].color}">${bids[i].label}</span>`;
     }).join(" &rarr; ");
-    if (awaitingOpponent) {
+    if (awaitingRedouble) {
+      if (seq) seq += " &rarr; ";
+      seq += `<span style="color:#f0c000;font-style:italic">Surcontro (XX) in corso</span>`;
+    } else if (awaitingOpponent) {
       if (seq) seq += " &rarr; ";
       seq += `<span style="color:#f0c000;font-style:italic">intervento avversario in corso</span>`;
     }
@@ -625,6 +634,9 @@ function render() {
 }
 
 function selectBid(index) {
+  // Dopo un Contro avversario si può solo Passare o fare Surcontro (XX): blocca le licite
+  if (awaitingRedouble && index !== PASS) return;
+
   const effectiveIndex = awaitingOpponent
     ? (index === PASS ? PASS + OPPONENT_OFFSET : index + OPPONENT_OFFSET)
     : index;
@@ -682,11 +694,12 @@ function cancel() {
 function confirmBid() {
   history.push(selected);
   localStorage.setItem("bidHistory", JSON.stringify(history));
-  if (awaitingOpponent) {
+  if (awaitingOpponent || awaitingRedouble) {
     awaitingOpponent = false;
     awaitingDouble = false;
+    awaitingRedouble = false;
     const btn = document.getElementById('oppBtn');
-    btn.classList.remove('active');
+    btn.classList.remove('active', 'redouble');
     btn.textContent = '!';
   }
   cancel();
@@ -710,20 +723,32 @@ function closeLegendIfOutside(e) {
 
 function toggleOpponent() {
   const btn = document.getElementById('oppBtn');
-  if (!awaitingOpponent) {
+  if (!awaitingOpponent && !awaitingRedouble) {
     // Primo click su !: entra in modalità intervento, mostra X
     awaitingOpponent = true;
     awaitingDouble = true;
     btn.textContent = 'X';
     btn.classList.add('active');
+    btn.classList.remove('redouble');
   } else if (awaitingDouble) {
-    // Secondo click su X: conferma Contro (XC)
+    // Secondo click su X: conferma Contro (XC) dell'avversario
     history.push(OPPONENT_DOUBLE);
     localStorage.setItem("bidHistory", JSON.stringify(history));
     awaitingOpponent = false;
     awaitingDouble = false;
-    btn.textContent = '!';
+    awaitingRedouble = true;
+    btn.textContent = 'XX';
     btn.classList.remove('active');
+    btn.classList.add('redouble');
+    cancel();
+    render();
+  } else if (awaitingRedouble) {
+    // Click su XX: conferma Surcontro (XS) nostro
+    history.push(OPPONENT_REDOUBLE);
+    localStorage.setItem("bidHistory", JSON.stringify(history));
+    awaitingRedouble = false;
+    btn.textContent = '!';
+    btn.classList.remove('redouble');
     cancel();
     render();
   } else {
@@ -739,8 +764,9 @@ function resetAuction() {
   history = [];
   awaitingOpponent = false;
   awaitingDouble = false;
+  awaitingRedouble = false;
   const btn = document.getElementById('oppBtn');
-  btn.classList.remove('active');
+  btn.classList.remove('active', 'redouble');
   btn.textContent = '!';
   localStorage.removeItem("bidHistory");
   cancel();
