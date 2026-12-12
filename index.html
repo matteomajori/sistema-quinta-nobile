@@ -701,6 +701,18 @@ function selectBid(index) {
   const label = isOpp
     ? "Intervento: " + (index === PASS ? "Passo" : bids[index].label)
     : (index === PASS ? "Passo" : "Licita " + bids[index].label);
+  showNotesPanel(effectiveIndex, label);
+}
+
+// Selezione di una licita speciale (Contro/Surcontro, nostri o avversari):
+// stessa schermata note/conferma delle altre licite.
+function selectSpecialBid(code, label) {
+  selected = code;
+  showNotesPanel(code, label);
+}
+
+// Mostra il pannello con la nota della licita selezionata e lo storico.
+function showNotesPanel(effectiveIndex, label) {
   document.getElementById("selected").innerHTML = suitize(label);
   const seq = [...history, effectiveIndex];
   document.getElementById("noteText").innerHTML =
@@ -731,7 +743,6 @@ function selectBid(index) {
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
   document.getElementById("bottomRow").style.display = "none";
-
 }
 
 function cancel() {
@@ -745,7 +756,18 @@ function confirmBid() {
   history.push(selected);
   localStorage.setItem("bidHistory", JSON.stringify(history));
   const btn = document.getElementById('oppBtn');
-  if (
+  if (selected === OPPONENT_DOUBLE) {
+    // Appena confermato il Contro dell'avversario:
+    // il pulsante diventa XX (verde), per il nostro Surcontro possibile
+    awaitingOpponent = false;
+    awaitingDouble = false;
+    awaitingOurDouble = false;
+    awaitingOpponentRedouble = false;
+    awaitingRedouble = true;
+    btn.textContent = 'XX';
+    btn.classList.remove('active');
+    btn.classList.add('redouble');
+  } else if (
     selected >= OPPONENT_OFFSET &&
     selected !== PASS + OPPONENT_OFFSET &&
     selected !== OPPONENT_DOUBLE &&
@@ -821,44 +843,16 @@ function toggleOpponent() {
     render();
   } else if (awaitingOpponentRedouble) {
     // Click su XX: Surcontro (XS) dell'avversario al nostro Contro (giallo)
-    history.push(OPPONENT_REDOUBLE);
-    localStorage.setItem("bidHistory", JSON.stringify(history));
-    awaitingOpponent = false;
-    awaitingOpponentRedouble = false;
-    btn.textContent = '!';
-    btn.classList.remove('active');
-    cancel();
-    render();
+    selectSpecialBid(OPPONENT_REDOUBLE, "Surcontro (avv.)");
   } else if (awaitingOurDouble) {
-    // Click su X dopo intervento avversario di livello: conferma il nostro Contro (XC, bianco)
-    history.push(OUR_DOUBLE);
-    localStorage.setItem("bidHistory", JSON.stringify(history));
-    awaitingOurDouble = false;
-    btn.textContent = '!';
-    btn.classList.remove('redouble');
-    cancel();
-    render();
+    // Click su X dopo intervento avversario di livello: il nostro Contro (XC, bianco)
+    selectSpecialBid(OUR_DOUBLE, "Contro");
   } else if (awaitingDouble) {
-    // Secondo click su X: conferma Contro (XC) dell'avversario
-    history.push(OPPONENT_DOUBLE);
-    localStorage.setItem("bidHistory", JSON.stringify(history));
-    awaitingOpponent = false;
-    awaitingDouble = false;
-    awaitingRedouble = true;
-    btn.textContent = 'XX';
-    btn.classList.remove('active');
-    btn.classList.add('redouble');
-    cancel();
-    render();
+    // Secondo click su X: Contro (XC) dell'avversario
+    selectSpecialBid(OPPONENT_DOUBLE, "Contro (avv.)");
   } else if (awaitingRedouble) {
-    // Click su XX: conferma Surcontro (XS) nostro (bianco)
-    history.push(OUR_REDOUBLE);
-    localStorage.setItem("bidHistory", JSON.stringify(history));
-    awaitingRedouble = false;
-    btn.textContent = '!';
-    btn.classList.remove('redouble');
-    cancel();
-    render();
+    // Click su XX: Surcontro (XS) nostro (bianco)
+    selectSpecialBid(OUR_REDOUBLE, "Surcontro");
   } else {
     // Esci dalla modalità senza fare nulla
     awaitingOpponent = false;
