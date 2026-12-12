@@ -254,6 +254,8 @@ button:disabled {
 <script>
 const PASS = 35;
 const OPPONENT_OFFSET = 100;
+const OPPONENT_DOUBLE = OPPONENT_OFFSET + 200;  // XC – Contro
+const OPPONENT_REDOUBLE = OPPONENT_OFFSET + 201; // XS – Surcontro
 const TOKENS = ["F", "Q", "C", "P", "N"]; // Fiori, Quadri, Cuori, Picche, No Trump
 
 // Chiave testuale di una sequenza: "1C", "1C1P", "1CP2C"...
@@ -513,6 +515,8 @@ const defaultNote = key => `Sequenza ${key}\n\nnessuna nota ancora inserita`;
 function token(i) {
   if (i === PASS) return "P";
   if (i === PASS + OPPONENT_OFFSET) return "XP";
+  if (i === OPPONENT_DOUBLE) return "XC";
+  if (i === OPPONENT_REDOUBLE) return "XS";
   if (i >= OPPONENT_OFFSET) {
     const j = i - OPPONENT_OFFSET;
     return "X" + (Math.floor(j / 5) + 1) + TOKENS[j % 5];
@@ -577,6 +581,7 @@ for (let level = 1; level <= 7; level++) {
 let history = JSON.parse(localStorage.getItem("bidHistory") ?? "[]");
 let selected = null;
 let awaitingOpponent = false;
+let awaitingDouble = false; // true dopo il primo click su X: in attesa di contro o intervento
 
 function getHighest() {
   const realBids = history.filter(i => i !== PASS && i !== PASS + OPPONENT_OFFSET);
@@ -607,6 +612,8 @@ function render() {
     let seq = history.map(i => {
       if (i === PASS) return `<span style="color:#aaa">Passo</span>`;
       if (i === PASS + OPPONENT_OFFSET) return `<span style="color:#f0c000">Passo</span>`;
+      if (i === OPPONENT_DOUBLE) return `<span style="color:#f0c000">XC</span>`;
+      if (i === OPPONENT_REDOUBLE) return `<span style="color:#f0c000">XS</span>`;
       if (i >= OPPONENT_OFFSET) return `<span style="color:#f0c000">${bids[i - OPPONENT_OFFSET].label}</span>`;
       return `<span class="${bids[i].color}">${bids[i].label}</span>`;
     }).join(" &rarr; ");
@@ -642,6 +649,8 @@ function selectBid(index) {
     let bidLabel;
     if (hi === PASS) bidLabel = "Passo";
     else if (hi === PASS + OPPONENT_OFFSET) bidLabel = "Passo (avv.)";
+    else if (hi === OPPONENT_DOUBLE) bidLabel = "Contro (avv.)";
+    else if (hi === OPPONENT_REDOUBLE) bidLabel = "Surcontro (avv.)";
     else if (hi >= OPPONENT_OFFSET) bidLabel = bids[hi - OPPONENT_OFFSET].label + " (avv.)";
     else bidLabel = bids[hi].label;
     const div = document.createElement("div");
@@ -653,6 +662,15 @@ function selectBid(index) {
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
   document.getElementById("bottomRow").style.display = "none";
+
+  // Dopo un intervento avversario, esci dalla modalità e riporta il pulsante a !
+  if (awaitingOpponent) {
+    awaitingOpponent = false;
+    awaitingDouble = false;
+    const btn = document.getElementById('oppBtn');
+    btn.textContent = '!';
+    btn.classList.remove('active');
+  }
 }
 
 function cancel() {
@@ -667,7 +685,10 @@ function confirmBid() {
   localStorage.setItem("bidHistory", JSON.stringify(history));
   if (awaitingOpponent) {
     awaitingOpponent = false;
-    document.getElementById('oppBtn').classList.remove('active');
+    awaitingDouble = false;
+    const btn = document.getElementById('oppBtn');
+    btn.classList.remove('active');
+    btn.textContent = '!';
   }
   cancel();
   render();
@@ -689,14 +710,39 @@ function closeLegendIfOutside(e) {
 }
 
 function toggleOpponent() {
-  awaitingOpponent = !awaitingOpponent;
-  document.getElementById('oppBtn').classList.toggle('active', awaitingOpponent);
+  const btn = document.getElementById('oppBtn');
+  if (!awaitingOpponent) {
+    // Primo click su !: entra in modalità intervento, mostra X
+    awaitingOpponent = true;
+    awaitingDouble = true;
+    btn.textContent = 'X';
+    btn.classList.add('active');
+  } else if (awaitingDouble) {
+    // Secondo click su X: conferma Contro (XC)
+    history.push(OPPONENT_DOUBLE);
+    localStorage.setItem("bidHistory", JSON.stringify(history));
+    awaitingOpponent = false;
+    awaitingDouble = false;
+    btn.textContent = '!';
+    btn.classList.remove('active');
+    cancel();
+    render();
+  } else {
+    // Esci dalla modalità senza fare nulla
+    awaitingOpponent = false;
+    btn.textContent = '!';
+    btn.classList.remove('active');
+    render();
+  }
 }
 
 function resetAuction() {
   history = [];
   awaitingOpponent = false;
-  document.getElementById('oppBtn').classList.remove('active');
+  awaitingDouble = false;
+  const btn = document.getElementById('oppBtn');
+  btn.classList.remove('active');
+  btn.textContent = '!';
   localStorage.removeItem("bidHistory");
   cancel();
   render();
