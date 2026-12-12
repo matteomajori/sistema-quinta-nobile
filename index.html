@@ -584,10 +584,9 @@ let awaitingOpponent = false;
 let awaitingDouble = false; // true dopo il primo click su X: in attesa di contro o intervento
 
 function getHighest() {
-  const realBids = history.filter(i => i !== PASS && i !== PASS + OPPONENT_OFFSET);
+  const realBids = history.filter(i => i < OPPONENT_OFFSET && i !== PASS);
   if (realBids.length === 0) return -1;
-  const last = realBids[realBids.length - 1];
-  return last >= OPPONENT_OFFSET ? last - OPPONENT_OFFSET : last;
+  return realBids[realBids.length - 1];
 }
 
 function render() {
