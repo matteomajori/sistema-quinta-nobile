@@ -588,9 +588,14 @@ let awaitingDouble = false; // true dopo il primo click su X: in attesa di contr
 let awaitingRedouble = false; // true dopo Contro avversario: in attesa di Surcontro (XX)
 
 function getHighest() {
-  const realBids = history.filter(i => i < OPPONENT_OFFSET && i !== PASS);
-  if (realBids.length === 0) return -1;
-  return realBids[realBids.length - 1];
+  let highest = -1;
+  for (const i of history) {
+    if (i === PASS || i === PASS + OPPONENT_OFFSET) continue;
+    if (i === OPPONENT_DOUBLE || i === OPPONENT_REDOUBLE) continue;
+    const idx = i >= OPPONENT_OFFSET ? i - OPPONENT_OFFSET : i;
+    if (idx > highest) highest = idx;
+  }
+  return highest;
 }
 
 function render() {
