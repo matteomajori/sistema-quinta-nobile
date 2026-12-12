@@ -500,6 +500,9 @@ notes["5F"] = "Apertura 5♣ (barrage estremo)\n\nha 7+♣, 2 onori (o un onore 
 notes["5Q"] = "Apertura 5♦ (barrage estremo)\n\nha 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
 notes["P"] = "\n\nho 0-11pt";
 
+// --- Note generali (wildcard "*suffisso": match su qualsiasi sequenza che finisce con quei token) ---
+notes["*1QXC"] = "Contro su 1♦: 4+♥, 3+♠ o 3+♥, 4+♠";
+
 // Colora i semi nel testo: ♥ ♦ rossi, ♠ ♣ chiari (sfondo scuro)
 function suitize(text) {
   return text
@@ -535,10 +538,47 @@ function seqKey(indices) {
   return t.join("");
 }
 
-// Nota della sequenza data (null se non codificata)
+// Tokenizza una chiave concatenata: cifra=licita propria (2 car.),
+// P=passo (1 car.), XP/XC/XS (2 car.), X+livello+seme=intervento avversario (3 car.)
+function tokenizeKey(k) {
+  const toks = [];
+  for (let i = 0; i < k.length;) {
+    const c = k[i];
+    if (c === "P") { toks.push("P"); i += 1; }
+    else if (c === "X") {
+      const n = k[i + 1];
+      if (n === "P" || n === "C" || n === "S") { toks.push(k.slice(i, i + 2)); i += 2; }
+      else { toks.push(k.slice(i, i + 3)); i += 3; }
+    } else { toks.push(k.slice(i, i + 2)); i += 2; }
+  }
+  return toks;
+}
+
+function endsWithTokens(toks, suf) {
+  if (suf.length > toks.length) return false;
+  const off = toks.length - suf.length;
+  for (let i = 0; i < suf.length; i++) if (toks[off + i] !== suf[i]) return false;
+  return true;
+}
+
+// Nota della sequenza data (null se non codificata).
+// Ordine di ricerca: chiave esatta, poi chiave base64, poi wildcard "*suffisso"
+// (es. "*1QXC" vale per qualsiasi sequenza che finisce con quei token;
+// in caso di più wildcard che matchano, vince il suffisso più lungo).
 function lookup(indices) {
   const k = seqKey(indices);
-  return notes[k] || notes[btoa(k)] || null;
+  if (notes[k]) return notes[k];
+  if (notes[btoa(k)]) return notes[btoa(k)];
+  const toks = tokenizeKey(k);
+  let best = null;
+  for (const key of Object.keys(notes)) {
+    if (!key.startsWith("*")) continue;
+    const suf = tokenizeKey(key.slice(1));
+    if (suf.length && endsWithTokens(toks, suf)) {
+      if (!best || suf.length > best.len) best = { len: suf.length, note: notes[key] };
+    }
+  }
+  return best ? best.note : null;
 }
 
 /*
