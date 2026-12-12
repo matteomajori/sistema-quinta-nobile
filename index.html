@@ -264,157 +264,12 @@ const notes = {};
 const barrage = (n, s, extra = "") =>
   `Apertura ${n}${s} (barrage${extra})\n\nha 7+${s}, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà`;
 
-// --- Aperture ---
 notes["1F"] = "Apertura 1♣\n\nBilanciata (12-14pt o 18-20pt):\n ha 4-♠, 4-♥, 3-♦ \n e 3+♣ oppure la 4♠4♥3♦2♣\n\nSbilanciata (12-20pt):\n ha ♣ seme più lungo\n oppure la 4♠4♥1♦4♣";
-notes["1Q"] = "Apertura 1♦\n\nha 12-20pt (non 15-17pt bilanciata)\nha 4+♦ (regola del colore)"; //, 4-♥, 4-♠
-notes["1C"] = "Apertura 1♥\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♥ (regola del colore)"; //, 4-♠
-notes["1P"] = "Apertura 1♠\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♠ (regola del colore)"; //, 5-♥
-notes["1N"] = "Apertura 1NT\n\nha 15-17pt, bilanciata";
-
-notes["1F-P"] = "Passo a 1♣\n\nho 0-4pt senza asso";
-notes["1Q-P"] = "Passo a 1♦\n\nho 0-4pt senza asso";
-notes["1C-P"] = "Passo a 1♥\n\nho 0-4pt senza asso";
-notes["1P-P"] = "Passo a 1♠\n\nho 0-4pt senza asso";
-
-notes["2F"] = "Apertura 2♣\n\nha 21+pt\nambigua: può essere bilanciata fortissima (23+pt)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+pt)\n  replica a colore → conferma le ♣\n\nforzante";
-notes["2Q"] = "Apertura 2♦\n\nha 21+pt, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nforzante";
-notes["2C"] = "Apertura 2♥\n\nha 21+pt, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nforzante";
-notes["2P"] = "Apertura 2♠\n\nha 21+pt, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nforzante";
-notes["2N"] = "Apertura 2NT\n\nha 20-22pt, bilanciata";
-notes["2N-P"] = "Passo a 2NT\n\nho 0-2pt";
-notes["2N-3N"] = "ho 4-11pt, bilanciata";
-notes["2N-4C"] = "ho 4-11pt, 6+♥\nconclusiva";
-notes["2N-4P"] = "ho 4-11pt, 6+♠\nconclusiva";
-notes["2N-6N"] = "ho 12-15pt, bilanciata\nconclusiva";
-notes["2N-7N"] = "ho 16+pt, bilanciata";
-notes["2N-6C"] = "ho 12-15pt, 6+♥\nconclusiva";
-notes["2N-6P"] = "ho 12-15pt, 6+♠\nconclusiva";
-// --- Stayman 2NT ---
-notes["2N-3F"] = "Stayman\n\nho 4-11pt, 4-5♥ o 4-5♠\ninterrogativa: chiede i colori nobili quarti dell'apertore";
-notes["2N-3F-3Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
-notes["2N-3F-3C"] = "Risposta Stayman\n\nha 4+♥, 3-♠";
-notes["2N-3F-3P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
-notes["2N-3F-3N"] = "Risposta Stayman\n\nha 4♥, 4♠";
-notes["2N-3F-3C-4C"] = "Fit trovato";
-notes["2N-3F-3P-4P"] = "Fit trovato";
-notes["2N-3F-3N-4C"] = "Fit trovato";
-notes["2N-3F-3N-4P"] = "Fit trovato";
-notes["2N-3F-3Q-3N"] = "Fit non trovato\nconclusiva";
-notes["2N-3F-3C-3N"] = "Fit non trovato\nconclusiva";
-notes["2N-3F-3P-3N"] = "Fit non trovato\nconclusiva";
-notes["2N-3F-3Q-3C"] = "ho 5♥\ncerco fit 5-3";
-notes["2N-3F-3Q-3C-4C"] = "Fit 5-3 trovato";
-notes["2N-3F-3Q-3C-3N"] = "ha 2♥\nconclusiva";
-notes["2N-3F-3Q-3P"] = "ho 5♠\ncerco fit 5-3";
-notes["2N-3F-3Q-3P-4P"] = "Fit 5-3 trovato";
-notes["2N-3F-3Q-3P-3N"] = "ha 2♠\nconclusiva";
-notes["2N-3F-3C-3P"] = "ho 5♠\ncerco fit 5-3";
-notes["2N-3F-3C-3P-4P"] = "Fit 5-3 trovato";
-notes["2N-3F-3C-3P-3N"] = "ha 2♠\nconclusiva";
-notes["2N-3F-3P-4C"] = "?????\n\nho 5♥\nconclusiva";
-
-notes["2N-3Q"] = "ho 5+♦\nforzante manche";
-notes["2N-3C"] = "ho 5+♥\nforzante manche";
-notes["2N-3P"] = "ho 5+♠\nforzante manche";
-notes["2N-3C-4C"] = "Fit trovato\nha 3+♥\nconclusiva";
-notes["2N-3C-3N"] = "ha 2-♥\nconclusiva";
-notes["2N-3P-4P"] = "Fit trovato\nha 3+♠\nconclusiva";
-notes["2N-3P-3N"] = "ha 2-♠\nconclusiva";
-notes["2N-3Q-5Q"] = "Fit trovato\nha 3+♦\nconclusiva";
-notes["2N-3Q-3N"] = "ha 2-♦\nconclusiva";
-
-// --- Barrage ---
-for (const [t, s] of [["F", "♣"], ["Q", "♦"], ["C", "♥"], ["P", "♠"]]) {
-  notes["3" + t] = barrage(3, s);
-  notes["4" + t] = barrage(4, s);
-}
-notes["5F"] = "Apertura 5♣ (barrage estremo)\n\nha 7+♣, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
-notes["5Q"] = "Apertura 5♦ (barrage estremo)\n\nha 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
-
-// --- Easter egg ---
-notes["MUYtMVEtMUMtMVAtMU4tMkYtMlEtMkMtMlAtMk4tM0YtM1EtM0MtM1AtM04tNEYtNFEtNEMtNFAtNE4tNUYtNVEtNUMtNVAtNU4tNkYtNlEtNkMtNlAtNk4tN0YtN1EtN0MtN1AtN04="] = "Segreto scoperto: 50 completista";
-
-// --- Aperture FUORI SISTEMA ---
-for (const t of ["F","Q","C","P","N"]) {
-  for (const lvl of [3,4,5,6,7]) {
-    if (lvl === 3 && t !== "N") continue; // 3F/3Q/3C/3P sono barrage definiti sopra
-    if (lvl === 4 && t !== "N") continue; // 4F/4Q/4C/4P sono barrage definiti sopra
-    if (lvl === 5 && (t === "F" || t === "Q")) continue; // 5F/5Q definiti sopra
-    notes[lvl + t] = "Apertura fuori sistema";
-  }
-}
-
-// --- Risposte a 1♦ ---
-notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1Q-1N"] = "Risposta a 1♦\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
-notes["1Q-2F"] = "Risposta a 1♦\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
-notes["1Q-2Q"] = "Appoggio a 2♦\n\nFit 4-5 trovato\n\nho 5-9pt, 4+♦\nlimitativa";
-notes["1Q-2C"] = "salto";
-notes["1Q-2P"] = "salto";
-notes["1Q-1P-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
-notes["1Q-1P-1N-2C"] = "Ho 4+♥ o 5+♠\ncambio di colore: forzante";
-notes["1Q-1P-2F"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4+♣ (regola del colore)";
-notes["1Q-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 12-15pt (diritto)\nha 6+♦ o 5♦,4♥ {?o 5♦,4♠} (regola ripetizione del colore di apertura)";
-notes["1Q-1P-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
-notes["1Q-1P-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♠ (fit)";
-notes["1Q-1P-3P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-18pt (rovescio minimo)\nha 4+♠ (fit)";
-notes["1Q-1P-4P"] = "Ridichiarazione dopo 1-su-1\n\nHa 19-20pt (rovescio massimo)\nha 4+♠ (fit)";
-notes["1Q-1C-1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
-notes["1Q-1C-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
-notes["1Q-1C-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola del colore)";
-notes["1Q-1C-2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♦ {?ha 6+♦ o 5♦,4♥ o 5♦,4♠ (regola ripetizione del colore di apertura)}";
-notes["1Q-1C-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♥ (fit)";
-notes["1Q-1C-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4♠ (regola del colore)";
-notes["1Q-2N"] = "Risposta a 1♦\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
-notes["1Q-3N"] = "Risposta a 1♦\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
-
-// --- Risposte a 1♥ ---
-notes["1C-1P"] = "Risposta a 1♥\n\nho 4+♠, 5+pt\n1-su-1: forzante";
-notes["1C-1P-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
-notes["1C-1P-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola del colore)";
-notes["1C-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♦ (regola del colore)";
-notes["1C-1P-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♥ (regola ripetizione del colore di apertura)";
-notes["1C-1P-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♠ (fit)";
-notes["1C-1N"] = "Risposta a 1♥\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
-notes["1C-2F"] = "Risposta a 1♥\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
-notes["1C-2Q"] = "Risposta a 1♥\n\nho 12+pt, 4+♦\n2-su-1: Forzante Manche";
-notes["1C-2P"] = "salto";
-notes["1C-2C"] = "Appoggio a 2♥\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♥\nlimitativa";
-notes["1C-2N"] = "Risposta a 1♥\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
-notes["1C-3C"] = "Appoggio a 3♥\n\nFit 3-5 trovato\n\nho 10-11pt, 3+♥\ninvitante";
-notes["1C-3C-P"] = "Passo a 3♥\n\nha 12-13pt\nminima: la manche non c'è";
-notes["1C-3C-4C"] = "Manche a 4♥\n\nha 14+pt\naccetta l'invito";
-notes["1C-3N"] = "Risposta a 1♥\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
-notes["1C-4C"] = "Appoggio a 4♥\n\nFit 4+ trovato\n\nho 11-pt rivalutata, sbilanciata\n4+♥, capacità di taglio dal lato di atout corto\nconclusiva";
-
-// --- Risposte a 1♠ ---
-notes["1P-2P"] = "Appoggio a 2♠\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♠\nlimitativa";
-notes["1P-3P"] = "Appoggio a 3♠\n\nFit 3-5 trovato\n\nho 10-11pt, 3+♠\ninvitante";
-notes["1P-3P-P"] = "Passo a 3♠\n\nha 12-13pt\nminima: la manche non c'è";
-notes["1P-3P-4P"] = "Manche a 4♠\n\nha 14+pt\naccetta l'invito";
-notes["1P-4P"] = "Appoggio a 4♠\n\nFit 4+ trovato\n\nho 11-pt rivalutata, sbilanciata\n4+♠, capacità di taglio dal lato di atout corto\nconclusiva";
-notes["1P-1N"] = "Risposta a 1♠\n\nho 2-♠, 5-10pt\nlimitativa";
-notes["1P-2F"] = "Risposta a 1♠\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
-notes["1P-2Q"] = "Risposta a 1♠\n\nho 12+pt, 4+♦\n2-su-1: Forzante Manche";
-notes["1P-2C"] = "Risposta a 1♠\n\nho 12+pt, 4+♥\n2-su-1: Forzante Manche";
-notes["1P-2N"] = "Risposta a 1♠\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
-notes["1P-3N"] = "Risposta a 1♠\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
-
-// --- Risposte a 1♣ ---
-notes["1F-2N"] = "Risposta a 1♣\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
-notes["1F-3N"] = "Risposta a 1♣\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
-notes["1F-2Q"] = "salto";
-notes["1F-2C"] = "salto";
-notes["1F-2P"] = "salto";
-notes["1F-1N"] = "Risposta a 1♣\n\nho 3-♠, 3-♥, 4-♦, 5-10pt\nlimitativa";
 notes["1F-1Q"] = "Risposta a 1♣\n\nho 5+♦ (regola del colore), 5+pt\n1-su-1: forzante";
 notes["1F-1Q-1C"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4+♥ (regola del colore)";
 notes["1F-1Q-1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
 notes["1F-1Q-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
-notes["1F-1Q-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola ripetizione del colore di apertura)";
-notes["1F-1Q-2F"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♥ (regola ripetizione del colore di apertura)";
-
+notes["1F-1Q-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola ripetizione del colore di apertura)\n\nRidichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♥ (regola ripetizione del colore di apertura)";
 notes["1F-1Q-2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♦ (fit)";
 notes["1F-1Q-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
 notes["1F-1Q-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4♠ (regola del colore)";
@@ -441,9 +296,120 @@ notes["1F-1P-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt
 notes["1F-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♦ (regola del colore)";
 notes["1F-1P-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
 notes["1F-1P-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♠ (fit)";
+notes["1F-1N"] = "Risposta a 1♣\n\nho 3-♠, 3-♥, 4-♦, 5-10pt\nlimitativa";
 notes["1F-2F"] = "Colore nuovo a 2♣\n\nho 12+pt, 4+♣\nnon è un appoggio (1♣ può essere corto)";
-
-// --- Risposte facili a 1NT ---
+notes["1F-2Q"] = "salto";
+notes["1F-2C"] = "salto";
+notes["1F-2P"] = "salto";
+notes["1F-2N"] = "Risposta a 1♣\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
+notes["1F-3N"] = "Risposta a 1♣\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
+notes["1F-P"] = "Passo a 1♣\n\nho 0-4pt senza asso";
+notes["1Q"] = "Apertura 1♦\n\nha 12-20pt (non 15-17pt bilanciata)\nha 4+♦ (regola del colore)"; //, 4-♥, 4-♠
+notes["1Q-1C"] = "Risposta a 1♦\n\nho 4+♥ (regola del colore), 5+pt\n1-su-1: forzante";
+notes["1Q-1C-1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
+notes["1Q-1C-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
+notes["1Q-1C-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola del colore)";
+notes["1Q-1C-2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♦ {?ha 6+♦ o 5♦,4♥ o 5♦,4♠ (regola ripetizione del colore di apertura)}";
+notes["1Q-1C-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♥ (fit)";
+notes["1Q-1C-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4♠ (regola del colore)";
+notes["1Q-1P"] = "Risposta a 1♦\n\nho 4+♠ (regola del colore), 5+pt\n1-su-1: forzante";
+notes["1Q-1P-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
+notes["1Q-1P-1N-2C"] = "Ho 4+♥ o 5+♠\ncambio di colore: forzante";
+notes["1Q-1P-2F"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4+♣ (regola del colore)";
+notes["1Q-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 12-15pt (diritto)\nha 6+♦ o 5♦,4♥ {?o 5♦,4♠} (regola ripetizione del colore di apertura)";
+notes["1Q-1P-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
+notes["1Q-1P-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♠ (fit)";
+notes["1Q-1P-3P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-18pt (rovescio minimo)\nha 4+♠ (fit)";
+notes["1Q-1P-4P"] = "Ridichiarazione dopo 1-su-1\n\nHa 19-20pt (rovescio massimo)\nha 4+♠ (fit)";
+notes["1Q-1N"] = "Risposta a 1♦\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
+notes["1Q-2F"] = "Risposta a 1♦\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
+notes["1Q-2Q"] = "Appoggio a 2♦\n\nFit 4-5 trovato\n\nho 5-9pt, 4+♦\nlimitativa";
+notes["1Q-2C"] = "salto";
+notes["1Q-2P"] = "salto";
+notes["1Q-2N"] = "Risposta a 1♦\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
+notes["1Q-3N"] = "Risposta a 1♦\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
+notes["1Q-P"] = "Passo a 1♦\n\nho 0-4pt senza asso";
+notes["1C"] = "Apertura 1♥\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♥ (regola del colore)"; //, 4-♠
+notes["1C-1P"] = "Risposta a 1♥\n\nho 4+♠, 5+pt\n1-su-1: forzante";
+notes["1C-1P-1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
+notes["1C-1P-2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola del colore)";
+notes["1C-1P-2Q"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♦ (regola del colore)";
+notes["1C-1P-2C"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♥ (regola ripetizione del colore di apertura)";
+notes["1C-1P-2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♠ (fit)";
+notes["1C-1N"] = "Risposta a 1♥\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
+notes["1C-2F"] = "Risposta a 1♥\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
+notes["1C-2Q"] = "Risposta a 1♥\n\nho 12+pt, 4+♦\n2-su-1: Forzante Manche";
+notes["1C-2C"] = "Appoggio a 2♥\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♥\nlimitativa";
+notes["1C-2P"] = "salto";
+notes["1C-2N"] = "Risposta a 1♥\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
+notes["1C-3C"] = "Appoggio a 3♥\n\nFit 3-5 trovato\n\nho 10-11pt, 3+♥\ninvitante";
+notes["1C-3C-4C"] = "Manche a 4♥\n\nha 14+pt\naccetta l'invito";
+notes["1C-3C-P"] = "Passo a 3♥\n\nha 12-13pt\nminima: la manche non c'è";
+notes["1C-3N"] = "Risposta a 1♥\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
+notes["1C-4C"] = "Appoggio a 4♥\n\nFit 4+ trovato\n\nho 11-pt rivalutata, sbilanciata\n4+♥, capacità di taglio dal lato di atout corto\nconclusiva";
+notes["1C-P"] = "Passo a 1♥\n\nho 0-4pt senza asso";
+notes["1P"] = "Apertura 1♠\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♠ (regola del colore)"; //, 5-♥
+notes["1P-1N"] = "Risposta a 1♠\n\nho 2-♠, 5-10pt\nlimitativa";
+notes["1P-2F"] = "Risposta a 1♠\n\nho 12+pt, 4+♣\n2-su-1: Forzante Manche";
+notes["1P-2Q"] = "Risposta a 1♠\n\nho 12+pt, 4+♦\n2-su-1: Forzante Manche";
+notes["1P-2C"] = "Risposta a 1♠\n\nho 12+pt, 4+♥\n2-su-1: Forzante Manche";
+notes["1P-2P"] = "Appoggio a 2♠\n\nFit 3-5 trovato\n\nho 5-9pt, 3+♠\nlimitativa";
+notes["1P-2N"] = "Risposta a 1♠\n\nho 11pt, bilanciata\nnessun fit nei nobili\ninvitante";
+notes["1P-3P"] = "Appoggio a 3♠\n\nFit 3-5 trovato\n\nho 10-11pt, 3+♠\ninvitante";
+notes["1P-3P-4P"] = "Manche a 4♠\n\nha 14+pt\naccetta l'invito";
+notes["1P-3P-P"] = "Passo a 3♠\n\nha 12-13pt\nminima: la manche non c'è";
+notes["1P-3N"] = "Risposta a 1♠\n\nho 12-15pt, bilanciata\nnessun fit nei nobili\nconclusiva";
+notes["1P-4P"] = "Appoggio a 4♠\n\nFit 4+ trovato\n\nho 11-pt rivalutata, sbilanciata\n4+♠, capacità di taglio dal lato di atout corto\nconclusiva";
+notes["1P-P"] = "Passo a 1♠\n\nho 0-4pt senza asso";
+notes["1N"] = "Apertura 1NT\n\nha 15-17pt, bilanciata";
+notes["1N-2F"] = "Stayman\n\nho 8+pt, 4-5♥ o 4-5♠\ninterrogativa: chiede i colori nobili quarti dell'apertore";
+notes["1N-2F-2Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
+notes["1N-2F-2Q-2C"] = "ho 5♥\ncerco fit 5-3";
+notes["1N-2F-2Q-2C-2N"] = "ha 2♥, 15pt\nnessun fit 5-3";
+notes["1N-2F-2Q-2C-2N-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
+notes["1N-2F-2Q-2C-2N-P"] = "ho 8pt\nconclusiva";
+notes["1N-2F-2Q-2C-3N"] = "ha 2♥, 16-17pt\nnessun fit 5-3\nconclusiva";
+notes["1N-2F-2Q-2C-4C"] = "Fit 5-3 trovato";
+notes["1N-2F-2Q-2P"] = "ho 5♠\ncerco fit 5-3";
+notes["1N-2F-2Q-2P-2N"] = "ha 2♠, 15pt\nnessun fit 5-3";
+notes["1N-2F-2Q-2P-2N-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
+notes["1N-2F-2Q-2P-2N-P"] = "ho 8pt\nconclusiva";
+notes["1N-2F-2Q-2P-3N"] = "ha 2♠, 16-17pt\nnessun fit 5-3\nconclusiva";
+notes["1N-2F-2Q-2P-4P"] = "Fit 5-3 trovato";
+notes["1N-2F-2Q-2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
+notes["1N-2F-2Q-2N-3N"] = "ha 16-17pt\nconclusiva";
+notes["1N-2F-2Q-2N-P"] = "ha 15pt\nconclusiva";
+notes["1N-2F-2Q-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
+notes["1N-2F-2C"] = "Risposta Stayman\n\nha 4+♥, 3-♠";
+notes["1N-2F-2C-2P"] = "ho 5♠\ncerco fit 5-3";
+notes["1N-2F-2C-2P-2N"] = "ha 2♠, 15pt\nnessun fit 5-3";
+notes["1N-2F-2C-2P-2N-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
+notes["1N-2F-2C-2P-2N-P"] = "ho 8pt\nconclusiva";
+notes["1N-2F-2C-2P-3N"] = "ha 2♠, 16-17pt\nnessun fit 5-3\nconclusiva";
+notes["1N-2F-2C-2P-4P"] = "Fit 5-3 trovato";
+notes["1N-2F-2C-2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
+notes["1N-2F-2C-2N-3N"] = "ha 16-17pt\nconclusiva";
+notes["1N-2F-2C-2N-P"] = "ha 15pt\nconclusiva";
+notes["1N-2F-2C-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
+notes["1N-2F-2C-4C"] = "Fit 4-4 trovato";
+notes["1N-2F-2P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
+notes["1N-2F-2P-2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
+notes["1N-2F-2P-2N-3N"] = "ha 16-17pt\nconclusiva";
+notes["1N-2F-2P-2N-P"] = "ha 15pt\nconclusiva";
+notes["1N-2F-2P-3C"] = "ho 5♥\ncerco fit 5-3";
+notes["1N-2F-2P-3C-3N"] = "ha 2♥\nnessun fit 5-3\nconclusiva";
+notes["1N-2F-2P-3C-4C"] = "Fit 5-3 trovato";
+notes["1N-2F-2P-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
+notes["1N-2F-2P-4P"] = "Fit 4-4 trovato";
+notes["1N-2F-2N"] = "Risposta Stayman\n\nha 4♥, 4♠";
+notes["1N-2F-2N-3C"] = "Fit trovato\n\nho 8pt\ninvitante";
+notes["1N-2F-2N-3C-4C"] = "ha 16-17pt\nconclusiva";
+notes["1N-2F-2N-3C-P"] = "ha 15pt\nconclusiva";
+notes["1N-2F-2N-3P"] = "Fit trovato\n\nho 8pt\ninvitante";
+notes["1N-2F-2N-3P-4P"] = "ha 16-17pt\nconclusiva";
+notes["1N-2F-2N-3P-P"] = "ha 15pt\nconclusiva";
+notes["1N-2F-2N-4C"] = "Fit 4-4 trovato";
+notes["1N-2F-2N-4P"] = "Fit 4-4 trovato";
 notes["1N-2Q"] = "Risposta a 1NT\n\nho 5+♦, 0-8pt (non abbiamo 24pt in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva";
 notes["1N-2C"] = "Risposta a 1NT\n\nho 5+♥, 0-8pt (non abbiamo 24pt in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva";
 notes["1N-2P"] = "Risposta a 1NT\n\nho 5+♠, 0-8pt (non abbiamo 24pt in linea)\nmano povera: a senza sarebbe inutilizzabile\nconclusiva";
@@ -453,66 +419,73 @@ notes["1N-3P"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), 7-8pt\nincertezza sui
 notes["1N-3N"] = "Risposta a 1NT\n\nabbiamo almeno 24pt in linea\nnessun fit nobile (un fit maggiore è improbabile)\nconclusiva";
 notes["1N-4C"] = "Risposta a 1NT\n\nho 6+♥ (fit sicuro), abbiamo almeno 24pt in linea\nmanche a colore preferita a 3NT\nconclusiva";
 notes["1N-4P"] = "Risposta a 1NT\n\nho 6+♠ (fit sicuro), abbiamo almeno 24pt in linea\nmanche a colore preferita a 3NT\nconclusiva";
+notes["2F"] = "Apertura 2♣\n\nha 21+pt\nambigua: può essere bilanciata fortissima (23+pt)\noppure sbilanciata con 6+♣ (o 5♣ + 4 in altro colore)\n\nIl giro dopo chiarisce:\n  replica 2NT → bilanciata (24+pt)\n  replica a colore → conferma le ♣\n\nforzante";
+notes["2Q"] = "Apertura 2♦\n\nha 21+pt, sbilanciata\nha 6+♦ (o 5♦ con un altro colore 4+)\n\nforzante";
+notes["2C"] = "Apertura 2♥\n\nha 21+pt, sbilanciata\nha 6+♥ (o 5♥ con un altro colore 4+)\n\nforzante";
+notes["2P"] = "Apertura 2♠\n\nha 21+pt, sbilanciata\nha 6+♠ (o 5♠ con un altro colore 4+)\n\nforzante";
+notes["2N"] = "Apertura 2NT\n\nha 20-22pt, bilanciata";
+notes["2N-3F"] = "Stayman\n\nho 4-11pt, 4-5♥ o 4-5♠\ninterrogativa: chiede i colori nobili quarti dell'apertore";
+notes["2N-3F-3Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
+notes["2N-3F-3Q-3C"] = "ho 5♥\ncerco fit 5-3";
+notes["2N-3F-3Q-3C-3N"] = "ha 2♥\nconclusiva";
+notes["2N-3F-3Q-3C-4C"] = "Fit 5-3 trovato";
+notes["2N-3F-3Q-3P"] = "ho 5♠\ncerco fit 5-3";
+notes["2N-3F-3Q-3P-3N"] = "ha 2♠\nconclusiva";
+notes["2N-3F-3Q-3P-4P"] = "Fit 5-3 trovato";
+notes["2N-3F-3Q-3N"] = "Fit non trovato\nconclusiva";
+notes["2N-3F-3C"] = "Risposta Stayman\n\nha 4+♥, 3-♠";
+notes["2N-3F-3C-3P"] = "ho 5♠\ncerco fit 5-3";
+notes["2N-3F-3C-3P-3N"] = "ha 2♠\nconclusiva";
+notes["2N-3F-3C-3P-4P"] = "Fit 5-3 trovato";
+notes["2N-3F-3C-3N"] = "Fit non trovato\nconclusiva";
+notes["2N-3F-3C-4C"] = "Fit trovato";
+notes["2N-3F-3P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
+notes["2N-3F-3P-3N"] = "Fit non trovato\nconclusiva";
+notes["2N-3F-3P-4C"] = "?????\n\nho 5♥\nconclusiva";
+notes["2N-3F-3P-4P"] = "Fit trovato";
+notes["2N-3F-3N"] = "Risposta Stayman\n\nha 4♥, 4♠";
+notes["2N-3F-3N-4C"] = "Fit trovato";
+notes["2N-3F-3N-4P"] = "Fit trovato";
+notes["2N-3Q"] = "ho 5+♦\nforzante manche";
+notes["2N-3Q-3N"] = "ha 2-♦\nconclusiva";
+notes["2N-3Q-5Q"] = "Fit trovato\nha 3+♦\nconclusiva";
+notes["2N-3C"] = "ho 5+♥\nforzante manche";
+notes["2N-3C-3N"] = "ha 2-♥\nconclusiva";
+notes["2N-3C-4C"] = "Fit trovato\nha 3+♥\nconclusiva";
+notes["2N-3P"] = "ho 5+♠\nforzante manche";
+notes["2N-3P-3N"] = "ha 2-♠\nconclusiva";
+notes["2N-3P-4P"] = "Fit trovato\nha 3+♠\nconclusiva";
+notes["2N-3N"] = "ho 4-11pt, bilanciata";
+notes["2N-4C"] = "ho 4-11pt, 6+♥\nconclusiva";
+notes["2N-4P"] = "ho 4-11pt, 6+♠\nconclusiva";
+notes["2N-6C"] = "ho 12-15pt, 6+♥\nconclusiva";
+notes["2N-6P"] = "ho 12-15pt, 6+♠\nconclusiva";
+notes["2N-6N"] = "ho 12-15pt, bilanciata\nconclusiva";
+notes["2N-7N"] = "ho 16+pt, bilanciata";
+notes["2N-P"] = "Passo a 2NT\n\nho 0-2pt";
 
-// --- Stayman ---
-notes["1N-2F"] = "Stayman\n\nho 8+pt, 4-5♥ o 4-5♠\ninterrogativa: chiede i colori nobili quarti dell'apertore";
-notes["1N-2F-2Q"] = "Risposta Stayman\n\nha 3-♥, 3-♠";
-notes["1N-2F-2C"] = "Risposta Stayman\n\nha 4+♥, 3-♠";
-notes["1N-2F-2P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
-notes["1N-2F-2N"] = "Risposta Stayman\n\nha 4♥, 4♠";
+// --- Barrage ---
+for (const [t, s] of [["F", "♣"], ["Q", "♦"], ["C", "♥"], ["P", "♠"]]) {
+  notes["3" + t] = barrage(3, s);
+  notes["4" + t] = barrage(4, s);
+}
 
-// --- Continuazioni Stayman: fit non trovato ---
-notes["1N-2F-2Q-2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
-notes["1N-2F-2C-2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
-notes["1N-2F-2P-2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
-notes["1N-2F-2Q-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
-notes["1N-2F-2Q-2N-3N"] = "ha 16-17pt\nconclusiva";
-notes["1N-2F-2Q-2N-P"] = "ha 15pt\nconclusiva";
-notes["1N-2F-2C-2N-3N"] = "ha 16-17pt\nconclusiva";
-notes["1N-2F-2C-2N-P"] = "ha 15pt\nconclusiva";
-notes["1N-2F-2P-2N-3N"] = "ha 16-17pt\nconclusiva";
-notes["1N-2F-2P-2N-P"] = "ha 15pt\nconclusiva";
-notes["1N-2F-2C-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
-notes["1N-2F-2P-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
+// --- Easter egg ---
+notes["MUYtMVEtMUMtMVAtMU4tMkYtMlEtMkMtMlAtMk4tM0YtM1EtM0MtM1AtM04tNEYtNFEtNEMtNFAtNE4tNUYtNVEtNUMtNVAtNU4tNkYtNlEtNkMtNlAtNk4tN0YtN1EtN0MtN1AtN04="] = "Segreto scoperto: 50 completista";
 
-// --- Continuazioni Stayman: fit 5-3 (caso 3) ---
-notes["1N-2F-2Q-2C"] = "ho 5♥\ncerco fit 5-3";
-notes["1N-2F-2Q-2P"] = "ho 5♠\ncerco fit 5-3";
-notes["1N-2F-2C-2P"] = "ho 5♠\ncerco fit 5-3";
-notes["1N-2F-2P-3C"] = "ho 5♥\ncerco fit 5-3";
-notes["1N-2F-2Q-2C-2N"] = "ha 2♥, 15pt\nnessun fit 5-3";
-notes["1N-2F-2Q-2C-2N-P"] = "ho 8pt\nconclusiva";
-notes["1N-2F-2Q-2C-3N"] = "ha 2♥, 16-17pt\nnessun fit 5-3\nconclusiva";
-notes["1N-2F-2Q-2P-2N"] = "ha 2♠, 15pt\nnessun fit 5-3";
-notes["1N-2F-2Q-2P-2N-P"] = "ho 8pt\nconclusiva";
-notes["1N-2F-2Q-2P-3N"] = "ha 2♠, 16-17pt\nnessun fit 5-3\nconclusiva";
-notes["1N-2F-2C-2P-2N"] = "ha 2♠, 15pt\nnessun fit 5-3";
-notes["1N-2F-2C-2P-2N-P"] = "ho 8pt\nconclusiva";
-notes["1N-2F-2C-2P-3N"] = "ha 2♠, 16-17pt\nnessun fit 5-3\nconclusiva";
-notes["1N-2F-2P-3C-3N"] = "ha 2♥\nnessun fit 5-3\nconclusiva";
-notes["1N-2F-2Q-2C-2N-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
-notes["1N-2F-2Q-2P-2N-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
-notes["1N-2F-2C-2P-2N-3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
-notes["1N-2F-2Q-2C-4C"] = "Fit 5-3 trovato";
-notes["1N-2F-2Q-2P-4P"] = "Fit 5-3 trovato";
-notes["1N-2F-2C-2P-4P"] = "Fit 5-3 trovato";
-notes["1N-2F-2P-3C-4C"] = "Fit 5-3 trovato";
+// --- Aperture FUORI SISTEMA ---
+for (const t of ["F","Q","C","P","N"]) {
+  for (const lvl of [3,4,5,6,7]) {
+    if (lvl === 3 && t !== "N") continue; // 3F/3Q/3C/3P sono barrage definiti sopra
+    if (lvl === 4 && t !== "N") continue; // 4F/4Q/4C/4P sono barrage definiti sopra
+    if (lvl === 5 && (t === "F" || t === "Q")) continue; // 5F/5Q definiti sopra
+    notes[lvl + t] = "Apertura fuori sistema";
+  }
+}
 
-// --- Continuazioni Stayman: fit trovato ---
-notes["1N-2F-2C-4C"] = "Fit 4-4 trovato";
-notes["1N-2F-2P-4P"] = "Fit 4-4 trovato";
-notes["1N-2F-2N-3C"] = "Fit trovato\n\nho 8pt\ninvitante";
-notes["1N-2F-2N-3C-4C"] = "ha 16-17pt\nconclusiva";
-notes["1N-2F-2N-3C-P"] = "ha 15pt\nconclusiva";
-notes["1N-2F-2N-3P"] = "Fit trovato\n\nho 8pt\ninvitante";
-notes["1N-2F-2N-3P-4P"] = "ha 16-17pt\nconclusiva";
-notes["1N-2F-2N-3P-P"] = "ha 15pt\nconclusiva";
-notes["1N-2F-2N-4C"] = "Fit 4-4 trovato";
-notes["1N-2F-2N-4P"] = "Fit 4-4 trovato";
-
-// --- Passi ---
+notes["5F"] = "Apertura 5♣ (barrage estremo)\n\nha 7+♣, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
+notes["5Q"] = "Apertura 5♦ (barrage estremo)\n\nha 7+♦, 2 onori (o un onore + J10)\napertura rarissima\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà";
 notes["P"] = "\n\nho 0-11pt";
-notes["1C-P"] = "Passo a 1♥\n\nho 0-4pt senza asso";
 
 // Colora i semi nel testo: ♥ ♦ rossi, ♠ ♣ chiari (sfondo scuro)
 function suitize(text) {
