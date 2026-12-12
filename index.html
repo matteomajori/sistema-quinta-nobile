@@ -599,13 +599,12 @@ function render() {
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
 
-  const redoubleMode = awaitingRedouble;
-  grid.className = awaitingOpponent || redoubleMode ? "grid opp-mode" : "grid";
+  grid.className = awaitingOpponent ? "grid opp-mode" : "grid";
   bids.forEach((bid, index) => {
     const button = document.createElement("button");
     button.textContent = bid.label;
     button.className = bid.color;
-    button.disabled = index <= highest || redoubleMode;
+    button.disabled = index <= highest;
     button.onclick = () => selectBid(index);
     grid.appendChild(button);
   });
@@ -634,8 +633,14 @@ function render() {
 }
 
 function selectBid(index) {
-  // Dopo un Contro avversario si può solo Passare o fare Surcontro (XX): blocca le licite
-  if (awaitingRedouble && index !== PASS) return;
+  // Se si era in attesa di Surcontro (XX) e si clicca una licite propria,
+  // esci dalla modalità e registra la licite normalmente
+  if (awaitingRedouble && index !== PASS) {
+    awaitingRedouble = false;
+    const btn = document.getElementById('oppBtn');
+    btn.classList.remove('redouble');
+    btn.textContent = '!';
+  }
 
   const effectiveIndex = awaitingOpponent
     ? (index === PASS ? PASS + OPPONENT_OFFSET : index + OPPONENT_OFFSET)
