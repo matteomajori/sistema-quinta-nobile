@@ -621,10 +621,7 @@ function render() {
       if (i >= OPPONENT_OFFSET) return `<span style="color:#f0c000">${bids[i - OPPONENT_OFFSET].label}</span>`;
       return `<span class="${bids[i].color}">${bids[i].label}</span>`;
     }).join(" &rarr; ");
-    if (awaitingRedouble) {
-      if (seq) seq += " &rarr; ";
-      seq += `<span style="color:#f0c000;font-style:italic">Surcontro (XX) in corso</span>`;
-    } else if (awaitingOpponent) {
+    if (awaitingOpponent) {
       if (seq) seq += " &rarr; ";
       seq += `<span style="color:#f0c000;font-style:italic">intervento avversario in corso</span>`;
     }
