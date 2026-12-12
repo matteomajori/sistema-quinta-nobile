@@ -586,6 +586,7 @@ let selected = null;
 let awaitingOpponent = false;
 let awaitingDouble = false; // true dopo il primo click su X: in attesa di contro o intervento
 let awaitingRedouble = false; // true dopo Contro avversario: in attesa di Surcontro (XX)
+let awaitingOurDouble = false; // true dopo intervento avversario di livello: possibile nostro Contro (pulsante X)
 
 function getHighest() {
   let highest = -1;
@@ -652,6 +653,15 @@ function selectBid(index) {
     btn.textContent = '!';
   }
 
+  // Se si era in attesa del nostro Contro (X dopo intervento avversario)
+  // e si clicca una licite propria/Passo, esci dalla modalità
+  if (awaitingOurDouble) {
+    awaitingOurDouble = false;
+    const btn = document.getElementById('oppBtn');
+    btn.classList.remove('redouble');
+    btn.textContent = '!';
+  }
+
   const effectiveIndex = awaitingOpponent
     ? (index === PASS ? PASS + OPPONENT_OFFSET : index + OPPONENT_OFFSET)
     : index;
@@ -709,13 +719,27 @@ function cancel() {
 function confirmBid() {
   history.push(selected);
   localStorage.setItem("bidHistory", JSON.stringify(history));
-  if (awaitingOpponent || awaitingRedouble) {
+  if (awaitingOpponent || awaitingRedouble || awaitingOurDouble) {
     awaitingOpponent = false;
     awaitingDouble = false;
     awaitingRedouble = false;
+    awaitingOurDouble = false;
     const btn = document.getElementById('oppBtn');
     btn.classList.remove('active', 'redouble');
     btn.textContent = '!';
+  } else if (
+    selected >= OPPONENT_OFFSET &&
+    selected !== PASS + OPPONENT_OFFSET &&
+    selected !== OPPONENT_DOUBLE &&
+    selected !== OPPONENT_REDOUBLE
+  ) {
+    // Appena confermato un intervento avversario di livello (es. X2P):
+    // il pulsante ! diventa X, per il nostro Contro possibile
+    awaitingOurDouble = true;
+    const btn = document.getElementById('oppBtn');
+    btn.textContent = 'X';
+    btn.classList.remove('active');
+    btn.classList.add('redouble');
   }
   cancel();
   render();
@@ -725,6 +749,13 @@ function undoLast() {
   if (history.length === 0) return;
   history.pop();
   localStorage.setItem("bidHistory", JSON.stringify(history));
+  awaitingOpponent = false;
+  awaitingDouble = false;
+  awaitingRedouble = false;
+  awaitingOurDouble = false;
+  const btn = document.getElementById('oppBtn');
+  btn.classList.remove('active', 'redouble');
+  btn.textContent = '!';
   render();
 }
 
@@ -738,13 +769,22 @@ function closeLegendIfOutside(e) {
 
 function toggleOpponent() {
   const btn = document.getElementById('oppBtn');
-  if (!awaitingOpponent && !awaitingRedouble) {
+  if (!awaitingOpponent && !awaitingRedouble && !awaitingOurDouble) {
     // Primo click su !: entra in modalità intervento, mostra X
     awaitingOpponent = true;
     awaitingDouble = true;
     btn.textContent = 'X';
     btn.classList.add('active');
     btn.classList.remove('redouble');
+    render();
+  } else if (awaitingOurDouble) {
+    // Click su X dopo intervento avversario di livello: conferma il nostro Contro (XC)
+    history.push(OPPONENT_DOUBLE);
+    localStorage.setItem("bidHistory", JSON.stringify(history));
+    awaitingOurDouble = false;
+    btn.textContent = '!';
+    btn.classList.remove('redouble');
+    cancel();
     render();
   } else if (awaitingDouble) {
     // Secondo click su X: conferma Contro (XC) dell'avversario
@@ -781,6 +821,7 @@ function resetAuction() {
   awaitingOpponent = false;
   awaitingDouble = false;
   awaitingRedouble = false;
+  awaitingOurDouble = false;
   const btn = document.getElementById('oppBtn');
   btn.classList.remove('active', 'redouble');
   btn.textContent = '!';
