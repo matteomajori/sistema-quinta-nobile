@@ -633,10 +633,10 @@ function render() {
     let seq = history.map(i => {
       if (i === PASS) return `<span style="color:#aaa">Passo</span>`;
       if (i === PASS + OPPONENT_OFFSET) return `<span style="color:#f0c000">Passo</span>`;
-      if (i === OPPONENT_DOUBLE) return `<span style="color:#f0c000">XC</span>`;
-      if (i === OUR_DOUBLE) return `<span style="color:#fff">XC</span>`;
-      if (i === OPPONENT_REDOUBLE) return `<span style="color:#f0c000">XS</span>`;
-      if (i === OUR_REDOUBLE) return `<span style="color:#fff">XS</span>`;
+      if (i === OPPONENT_DOUBLE) return `<span style="color:#f0c000">X</span>`;
+      if (i === OUR_DOUBLE) return `<span style="color:#fff">X</span>`;
+      if (i === OPPONENT_REDOUBLE) return `<span style="color:#f0c000">XX</span>`;
+      if (i === OUR_REDOUBLE) return `<span style="color:#fff">XX</span>`;
       if (i >= OPPONENT_OFFSET) return `<span style="color:#f0c000">${bids[i - OPPONENT_OFFSET].label}</span>`;
       return `<span class="${bids[i].color}">${bids[i].label}</span>`;
     }).join(" &rarr; ");
