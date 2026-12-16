@@ -73,6 +73,44 @@ button:disabled {
   color: #ddd;
   font-size: 17px;
 }
+#personalNote {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #3d5a47;
+}
+#personalNote label {
+  display: block;
+  font-size: 13px;
+  color: #bbb;
+  margin-bottom: 6px;
+}
+#personalNote textarea {
+  width: 100%;
+  min-height: 70px;
+  background: #17251f;
+  color: #e8e8e8;
+  border: 1px solid #3d5a47;
+  border-radius: 6px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+#personalNote .personal-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+#personalNote .personal-actions button {
+  flex: 1;
+  padding: 10px 2px;
+  font-size: 15px;
+}
+#personalNoteStatus {
+  margin-top: 6px;
+  font-size: 12px;
+  min-height: 16px;
+}
 .history-note {
   border-top: 1px solid #3d5a47;
   margin-top: 14px;
@@ -251,6 +289,16 @@ button:disabled {
   <h2 id="selected"></h2>
   <div id="noteText"></div>
   <div id="historyNotes"></div>
+
+<div id="personalNote">
+  <label for="personalNoteText">La tua nota personale</label>
+  <textarea id="personalNoteText" placeholder="Scrivi la tua nota per questa sequenza..."></textarea>
+  <div class="personal-actions">
+    <button id="savePersonalBtn" class="confirm">Salva</button>
+    <button id="deletePersonalBtn" class="back">Elimina</button>
+  </div>
+  <div id="personalNoteStatus"></div>
+</div>
 </div>
 
 
@@ -262,6 +310,11 @@ const OPPONENT_REDOUBLE = OPPONENT_OFFSET + 201; // XS – Surcontro dell'avvers
 const OUR_DOUBLE = OPPONENT_OFFSET + 300;  // XC – nostro Contro (bianco; stesso token in chiave)
 const OUR_REDOUBLE = OPPONENT_OFFSET + 301; // XS – nostro Surcontro (bianco; stesso token in chiave)
 const TOKENS = ["F", "Q", "C", "P", "N"]; // Fiori, Quadri, Cuori, Picche, No Trump
+
+// Supabase (sostituisci con le tue credenziali per attivare il salvataggio online)
+const SUPABASE_URL = 'https://TUO-PROGETTO.supabase.co';
+const SUPABASE_KEY = 'TUA-CHIAVE-ANON';
+const USE_SUPABASE = SUPABASE_URL.includes('TUO-PROGETTO') ? false : true;
 
 // Chiave testuale di una sequenza: "1C", "1C1P", "1CP2C"...
 // Convenzione: livello+seme concatenati (F Q C P N), P = passo.
@@ -571,6 +624,53 @@ function suitize(text) {
 // Nota di default per le sequenze non ancora codificate
 const defaultNote = key => `Sequenza ${key}\n\nnessuna nota ancora inserita`;
 
+// --- Note personali (Supabase o localStorage fallback) ---
+
+async function loadPersonalNote(seq) {
+  if (USE_SUPABASE) {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/notes?seq=eq.${encodeURIComponent(seq)}`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+      });
+      const data = await res.json();
+      if (data && data.length > 0) return data[0].text;
+    } catch (e) { /* fallback */ }
+  }
+  return localStorage.getItem('personalNote_' + seq) || null;
+}
+
+async function savePersonalNote(seq, text) {
+  if (USE_SUPABASE) {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/notes`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates'
+        },
+        body: JSON.stringify({ seq, text, updated_at: new Date().toISOString() })
+      });
+      if (res.ok) return true;
+    } catch (e) { /* fallback */ }
+  }
+  localStorage.setItem('personalNote_' + seq, text);
+  return true;
+}
+
+async function deletePersonalNote(seq) {
+  if (USE_SUPABASE) {
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/notes?seq=eq.${encodeURIComponent(seq)}`, {
+        method: 'DELETE',
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+      });
+    } catch (e) { /* fallback */ }
+  }
+  localStorage.removeItem('personalNote_' + seq);
+}
+
 function token(i) {
   if (i === PASS) return "P";
   if (i === PASS + OPPONENT_OFFSET) return "XP";
@@ -790,6 +890,16 @@ function showNotesPanel(effectiveIndex, label) {
     historyEl.appendChild(div);
   }
 
+  // Nota personale per questa sequenza
+  const seqKeyStr = seqKey(seq);
+  document.getElementById("personalNoteText").value = "";
+  document.getElementById("personalNoteStatus").textContent = "";
+  loadPersonalNote(seqKeyStr).then(text => {
+    if (text) {
+      document.getElementById("personalNoteText").value = text;
+    }
+  });
+
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
   document.getElementById("bottomRow").style.display = "none";
@@ -916,6 +1026,29 @@ function resetAuction() {
   cancel();
   render();
 }
+
+// Event listener per la nota personale
+document.getElementById('savePersonalBtn').addEventListener('click', async () => {
+  const seqKeyStr = seqKey([...history, selected]);
+  const text = document.getElementById('personalNoteText').value.trim();
+  const status = document.getElementById('personalNoteStatus');
+  if (!text) {
+    status.textContent = "Scrivi qualcosa prima di salvare.";
+    status.style.color = "#ff5555";
+    return;
+  }
+  const ok = await savePersonalNote(seqKeyStr, text);
+  status.textContent = ok ? "Nota salvata." : "Errore nel salvataggio.";
+  status.style.color = ok ? "#4caf50" : "#ff5555";
+});
+
+document.getElementById('deletePersonalBtn').addEventListener('click', async () => {
+  const seqKeyStr = seqKey([...history, selected]);
+  await deletePersonalNote(seqKeyStr);
+  document.getElementById("personalNoteText").value = "";
+  document.getElementById("personalNoteStatus").textContent = "Nota eliminata.";
+  document.getElementById("personalNoteStatus").style.color = "#4caf50";
+});
 
 refreshSpecialStateFromHistory();
 render();
