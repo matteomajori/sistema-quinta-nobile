@@ -544,16 +544,19 @@ notes["1P1NXC"] = "Contro su 1♠1NT:\n\n12+pt, 4+♣, 4+♥\nforzante scelta co
 
 // Colora i semi nel testo: ♥ ♦ rossi, ♠ ♣ chiari (sfondo scuro)
 function suitize(text) {
+  // Espandi abbreviazioni semi: 4-5p -> 4-5♠, 6f -> 6♣, 5+q -> 5+♦, 4+c -> 4+♥
+  text = text
+    .replace(/(\d+[-+]?\d*)f/g, '$1♣')
+    .replace(/(\d+[-+]?\d*)q/g, '$1♦')
+    .replace(/(\d+[-+]?\d*)c/g, '$1♥')
+    .replace(/(\d+[-+]?\d*)p/g, '$1♠');
   return text
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/(\d+[-+]?\d*)♥(?![♠♦♣])/g, (_, n) => `<span class="heart">${n}♥</span>`)
-    .replace(/(\d+[-+]?\d*)♦(?![♠♥♣])/g, (_, n) => `<span class="diamond">${n}♦</span>`)
-    .replace(/(\d+[-+]?\d*)♠(?![♦♥♣])/g, (_, n) => `<span class="spade">${n}♠</span>`)
-    .replace(/(\d+[-+]?\d*)♣(?![♠♦♥])/g, (_, n) => `<span class="club">${n}♣</span>`)
-    .replace(/♥/g, `<span class="heart">♥</span>`)
-    .replace(/♦/g, `<span class="diamond">♦</span>`)
-    .replace(/♠/g, `<span class="spade">♠</span>`)
-    .replace(/♣/g, `<span class="club">♣</span>`);
+    // numero+simbolo (4-5♠) oppure simbolo da solo (♥) → span colorato, un solo passaggio
+    .replace(/(\d+[-+]?\d*)?([♥♦♣♠])/g, (_, n, s) => {
+      const cls = s==='♥'?'heart':s==='♦'?'diamond':s==='♠'?'spade':'club';
+      return n ? `<span class="${cls}">${n}${s}</span>` : `<span class="${cls}">${s}</span>`;
+    });
 }
 
 // Nota di default per le sequenze non ancora codificate
