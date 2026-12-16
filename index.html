@@ -73,44 +73,6 @@ button:disabled {
   color: #ddd;
   font-size: 17px;
 }
-#personalNote {
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 1px solid #3d5a47;
-}
-#personalNote label {
-  display: block;
-  font-size: 13px;
-  color: #bbb;
-  margin-bottom: 6px;
-}
-#personalNote textarea {
-  width: 100%;
-  min-height: 70px;
-  background: #17251f;
-  color: #e8e8e8;
-  border: 1px solid #3d5a47;
-  border-radius: 6px;
-  padding: 8px;
-  font-family: inherit;
-  font-size: 16px;
-  box-sizing: border-box;
-}
-#personalNote .personal-actions {
-  margin-top: 8px;
-  display: flex;
-  gap: 8px;
-}
-#personalNote .personal-actions button {
-  flex: 1;
-  padding: 10px 2px;
-  font-size: 15px;
-}
-#personalNoteStatus {
-  margin-top: 6px;
-  font-size: 12px;
-  min-height: 16px;
-}
 .history-note {
   border-top: 1px solid #3d5a47;
   margin-top: 14px;
@@ -289,16 +251,6 @@ button:disabled {
   <h2 id="selected"></h2>
   <div id="noteText"></div>
   <div id="historyNotes"></div>
-
-<div id="personalNote">
-  <label for="personalNoteText">La tua nota personale</label>
-  <textarea id="personalNoteText" placeholder="Scrivi la tua nota per questa sequenza..."></textarea>
-  <div class="personal-actions">
-    <button id="savePersonalBtn" class="confirm">Salva</button>
-    <button id="deletePersonalBtn" class="back">Elimina</button>
-  </div>
-  <div id="personalNoteStatus"></div>
-</div>
 </div>
 
 
@@ -311,11 +263,6 @@ const OUR_DOUBLE = OPPONENT_OFFSET + 300;  // XC – nostro Contro (bianco; stes
 const OUR_REDOUBLE = OPPONENT_OFFSET + 301; // XS – nostro Surcontro (bianco; stesso token in chiave)
 const TOKENS = ["F", "Q", "C", "P", "N"]; // Fiori, Quadri, Cuori, Picche, No Trump
 
-// Supabase (sostituisci con le tue credenziali per attivare il salvataggio online)
-const SUPABASE_URL = 'https://TUO-PROGETTO.supabase.co';
-const SUPABASE_KEY = 'TUA-CHIAVE-ANON';
-const USE_SUPABASE = SUPABASE_URL.includes('TUO-PROGETTO') ? false : true;
-
 // Chiave testuale di una sequenza: "1C", "1C1P", "1CP2C"...
 // Convenzione: livello+seme concatenati (F Q C P N), P = passo.
 // I passi iniziali (prima della prima licita) vengono ignorati.
@@ -326,43 +273,38 @@ const barrage = (n, s, extra = "") =>
 
 notes["1F"] = "Apertura 1♣\n\nBilanciata (12-14pt o 18-20pt):\n ha 4-♠, 4-♥, 3-♦ \n e 3+♣ oppure la 4♠4♥3♦2♣\n\nSbilanciata (12-20pt):\n ha ♣ seme più lungo\n oppure la 4♠4♥1♦4♣";
 notes["1F1Q"] = "Risposta a 1♣\n\nho 5+♦ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1F1Q1C"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)\nha 4+♥ (regola del colore)";
-notes["1F1Q1P"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)\nha 4♠ (regola del colore)";
-notes["1F1Q1N"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)";
-notes["1F1Q2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola ripetizione del colore di apertura)\n\nRidichiarazione dopo 1-su-1\n\nha sbilanciata, ha 12-15pt (diritto)\nha 5+♥ (regola ripetizione del colore di apertura)";
-notes["1F1Q2Q"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 3+♦ (fit)";
-notes["1F1Q2C"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
-notes["1F1Q2P"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 4♠ (regola del colore)";
+notes["1F1Q1C"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4+♥ (regola del colore)";
+notes["1F1Q1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
+notes["1F1Q1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
+notes["1F1Q2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola ripetizione del colore di apertura)\n\nRidichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♥ (regola ripetizione del colore di apertura)";
+notes["1F1Q2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♦ (fit)";
+notes["1F1Q2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
+notes["1F1Q2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4♠ (regola del colore)";
 notes["1F1C"] = "Risposta a 1♣\n\nho 4+♥ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1F1C1P"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)\nha 4♠ (regola del colore)";
+notes["1F1C1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
 notes["1F1C1P1N"] = "esclude manche";
 notes["1F1C1P2F"] = "esclude manche";
-notes["1F1C1P2Q"] = "ho 5+c\ncambio di colore: forzante";
-notes["1F1C1P2Q2N"] = "ha 2-c";
-notes["1F1C1P2Q2N3N"] = "ho 12+pt?";
-notes["1F1C1P2Q2NP"] = "ho 11-pt?";
-notes["1F1C1P2C"] = "ho 5+♥\nesclude manche";
-notes["1F1C1P2P"] = "ho 4♠ (fit)\nesclude manche";
-notes["1F1C1P2N"] = "ho 4-♥, 3-♠, 11+pt\ninvitante";
-notes["1F1C1P3F"] = "ho 11+pt\ninvitante";
-notes["1F1C1P3Q"] = "ho 11+pt\ncambio di colore: forzante";
-notes["1F1C1P3C"] = "ho 5+♥, 11+pt\ninvitante";
-notes["1F1C1P3P"] = "ho 4♠ (fit), 11+pt\ninvitante";
-notes["1F1C1N"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)";
+notes["1F1C1P2Q"] = "cambio di colore: forzante";
+notes["1F1C1P2C"] = "Ho 5+♥\nesclude manche";
+notes["1F1C1P2P"] = "Ho 4♠ (fit)\nesclude manche";
+notes["1F1C1P2N"] = "Ho 4-♥, 3-♠, 11+pt\ninvitante";
+notes["1F1C1P3F"] = "Ho 11+pt\ninvitante";
+notes["1F1C1P3Q"] = "Ho 11+pt\ncambio di colore: forzante";
+notes["1F1C1P3C"] = "Ho 5+♥, 11+pt\ninvitante";
+notes["1F1C1P3P"] = "Ho 4♠ (fit), 11+pt\ninvitante";
+notes["1F1C1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
 notes["1F1C2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola ripetizione del colore di apertura)";
-notes["1F1C2Q"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 4+♦ (regola del colore)";
-notes["1F1C2C"] = "Appoggio a 1♥\n\nha 4+♥ (fit)\nlimitativa";
-notes["1F1C3C"] = "Appoggio a 1♥\n\nha 4+♥ (fit)\ninvitante";
-notes["1F1C2P"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 4♠ (regola del colore)";
+notes["1F1C2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♦ (regola del colore)";
+notes["1F1C2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♥ (fit)";
+notes["1F1C2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4♠ (regola del colore)";
 notes["1F1P"] = "Risposta a 1♣\n\nho 4+♠ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1F1P1N"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)";
+notes["1F1P1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
 notes["1F1P1N2Q"] = "ho 5+♠\ncambio di colore: forzante";
 notes["1F1P1N2Q2P"] = "Fit 5-3 trovato";
 notes["1F1P2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola ripetizione del colore di apertura)";
-notes["1F1P2Q"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 3+♦ (regola del colore)";
-notes["1F1P2C"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
-notes["1F1P2P"] = "Appoggio a 1♠\n\nha 4+♠ (fit)\nlimitativa";
-notes["1F1P3P"] = "Appoggio a 1♠\n\nha 4+♠ (fit)\ninvitante";
+notes["1F1P2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 3+♦ (regola del colore)";
+notes["1F1P2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
+notes["1F1P2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♠ (fit)";
 notes["1F1N"] = "Risposta a 1♣\n\nho 3-♠, 3-♥, 4-♦, 5-10pt\nlimitativa";
 notes["1F2F"] = "Colore nuovo a 2♣\n\nho 12+pt, 4+♣\nnon è un appoggio (1♣ può essere corto)";
 notes["1F2Q"] = "salto";
@@ -373,23 +315,22 @@ notes["1F3N"] = "Risposta a 1♣\n\nho 12-15pt, bilanciata\nnessun fit nei nobil
 notes["1FP"] = "Passo a 1♣\n\nho 0-4pt senza asso";
 notes["1Q"] = "Apertura 1♦\n\nha 12-20pt (non 15-17pt bilanciata)\nha 4+♦ (regola del colore)"; //, 4-♥, 4-♠
 notes["1Q1C"] = "Risposta a 1♦\n\nho 4+♥ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1Q1C1P"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)\nha 4♠ (regola del colore)";
-notes["1Q1C1N"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)";
+notes["1Q1C1P"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4♠ (regola del colore)";
+notes["1Q1C1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
 notes["1Q1C2F"] = "Ridichiarazione dopo 1-su-1\n\nSe ha bilanciata, ha 16-20pt (rovescio)\nSe ha sbilanciata, ha 12-15pt (diritto)\nha 4+♣ (regola del colore)";
-notes["1Q1C2Q"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, ha 12-15pt (diritto)\nha 5+♦ {?ha 6+♦ o 5♦,4♥ o 5♦,4♠ (regola ripetizione del colore di apertura)}";
-notes["1Q1C2C"] = "Appoggio a 1♥\n\nha 4+♥ (fit)\nlimitativa";
-notes["1Q1C3C"] = "Appoggio a 1♥\n\nha 4+♥ (fit)\ninvitante";
-notes["1Q1C2P"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 4♠ (regola del colore)";
+notes["1Q1C2Q"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, ha 12-15pt (diritto)\nha 5+♦ {?ha 6+♦ o 5♦,4♥ o 5♦,4♠ (regola ripetizione del colore di apertura)}";
+notes["1Q1C2C"] = "Appoggio su 1♥\nha 4+♥ (fit)";
+notes["1Q1C2P"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4♠ (regola del colore)";
 notes["1Q1P"] = "Risposta a 1♦\n\nho 4+♠ (regola del colore), 5+pt\n1-su-1: forzante";
-notes["1Q1P1N"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)";
+notes["1Q1P1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
 notes["1Q1P1N2C"] = "ho 4+♥ o 5+♠\ncambio di colore: forzante";
 notes["1Q1P1N2P"] = "ho 5+♠\nesclude manche";
-notes["1Q1P2F"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)\nha 4+♣ (regola del colore)";
+notes["1Q1P2F"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)\nha 4+♣ (regola del colore)";
 notes["1Q1P2Q"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 12-15pt (diritto)\nha 6+♦ o 5♦,4♥ {?o 5♦,4♠} (regola ripetizione del colore di apertura)";
-notes["1Q1P2C"] = "Ridichiarazione dopo 1-su-1\n\nha 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
-notes["1Q1P2P"] = "Appoggio a 1♠\n\nha 4+♠ (fit)\nlimitativa";
-notes["1Q1P3P"] = "Appoggio a 1♠\n\nha 4+♠ (fit)\ninvitante";
-notes["1Q1P4P"] = "Appoggio a 1p\n\n???? Ridichiarazione dopo 1-su-1\n\nha 19-20pt (rovescio massimo)\nha 4+♠ (fit)";
+notes["1Q1P2C"] = "Ridichiarazione dopo 1-su-1\n\nHa 16-20pt (rovescio)\nha 4+♥ (regola del colore)";
+notes["1Q1P2P"] = "Appoggio a 1♠\n\nha 4+♠ (fit)";
+notes["1Q1P3P"] = "Appoggio a 1♠\n\nHa 16-18pt (rovescio minimo)\nha 4+♠, alti pt oppure 5+(fit)";
+notes["1Q1P4P"] = "???? Ridichiarazione dopo 1-su-1\n\nHa 19-20pt (rovescio massimo)\nha 4+♠ (fit)";
 notes["1Q1N"] = "Risposta a 1♦\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
 notes["1Q2F"] = "Risposta a 1♦\n\nho 12+pt, 4+♣ {?3-p,3-c\n2-su-1: Forzante Manche";
 notes["1Q2Q"] = "Appoggio a 2♦\n\nFit 4-5 trovato\n\nho 5-9pt, 4+♦\nlimitativa";
@@ -400,13 +341,12 @@ notes["1Q3N"] = "Risposta a 1♦\n\nho 12-15pt, bilanciata\nnessun fit nei nobil
 notes["1QP"] = "Passo a 1♦\n\nho 0-4pt senza asso";
 notes["1C"] = "Apertura 1♥\n\nha 12-20pt (non 15-17pt bilanciata)\nha 5+♥ (regola del colore)"; //, 4-♠
 notes["1C1P"] = "Risposta a 1♥\n\nho 4+♠, 5+pt\n1-su-1: forzante";
-notes["1C1P1N"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)";
+notes["1C1P1N"] = "Ridichiarazione dopo 1-su-1\n\nHa 12-15pt (diritto)";
 notes["1C1P2F"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 12-15pt (diritto)\nha 4+♣ (regola del colore)";
 notes["1C1P2Q"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 12-15pt (diritto)\nha 4+♦ (regola del colore)";
 notes["1C1P2C"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 12-15pt (diritto)\nha 6+♥ o 5+♥, 4+♠ (regola ripetizione del colore di apertura)";
-notes["1C1P2P"] = "Appoggio a 1♠\n\nha 4+♠ (fit)\nlimitativa";
-notes["1C1P3P"] = "Appoggio a 1♠\n\nha 4+♠ (fit)\ninvitante";
-notes["1C1P3F"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 16-20pt (rovescio)\nha 4+♣ (regola del colore) ";
+notes["1C1P2P"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 16-20pt (rovescio)\nha 4+♠ (fit)";
+notes["1C1P3F"] = "Ridichiarazione dopo 1-su-1\n\nHa sbilanciata, 16-20pt (rovescio)\nha 4+♣ (regola del colore) ";
 notes["1C1P3Q"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 16-20pt (rovescio)\nha 4+♦ (regola del colore)";
 notes["1C1P3C"] = "Ridichiarazione dopo 1-su-1\n\nha sbilanciata, 16-20pt (rovescio)\nha 6+♥ (regola ripetizione del colore di apertura)";
 notes["1C1N"] = "Risposta a 1♥\n\nho 3-♠, 3-♥, 5-10pt\nlimitativa";
@@ -463,11 +403,9 @@ notes["1N2F2C2P4P"] = "Fit 5-3 trovato";
 notes["1N2F2C2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
 notes["1N2F2C2N3N"] = "ha 16-17pt\nconclusiva";
 notes["1N2F2C2NP"] = "ha 15pt\nconclusiva";
-notes["1N2F2C3C"] = "Fit 4-4 trovato\n\nho 8pt\ninvitante";
 notes["1N2F2C3N"] = "Fit non trovato\n\nho 9+pt\nconclusiva";
 notes["1N2F2C4C"] = "Fit 4-4 trovato";
 notes["1N2F2P"] = "Risposta Stayman\n\nha 4+♠, 3-♥";
-notes["1N2F2P3P"] = "Fit 4-4 trovato\n\nho 8pt\ninvitante";
 notes["1N2F2P2N"] = "Fit non trovato\n\nho 8pt\ninvitante";
 notes["1N2F2P2N3N"] = "ha 16-17pt\nconclusiva";
 notes["1N2F2P2NP"] = "ha 15pt\nconclusiva";
@@ -623,53 +561,6 @@ function suitize(text) {
 
 // Nota di default per le sequenze non ancora codificate
 const defaultNote = key => `Sequenza ${key}\n\nnessuna nota ancora inserita`;
-
-// --- Note personali (Supabase o localStorage fallback) ---
-
-async function loadPersonalNote(seq) {
-  if (USE_SUPABASE) {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/notes?seq=eq.${encodeURIComponent(seq)}`, {
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      });
-      const data = await res.json();
-      if (data && data.length > 0) return data[0].text;
-    } catch (e) { /* fallback */ }
-  }
-  return localStorage.getItem('personalNote_' + seq) || null;
-}
-
-async function savePersonalNote(seq, text) {
-  if (USE_SUPABASE) {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/notes`, {
-        method: 'POST',
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          Prefer: 'resolution=merge-duplicates'
-        },
-        body: JSON.stringify({ seq, text, updated_at: new Date().toISOString() })
-      });
-      if (res.ok) return true;
-    } catch (e) { /* fallback */ }
-  }
-  localStorage.setItem('personalNote_' + seq, text);
-  return true;
-}
-
-async function deletePersonalNote(seq) {
-  if (USE_SUPABASE) {
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/notes?seq=eq.${encodeURIComponent(seq)}`, {
-        method: 'DELETE',
-        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
-      });
-    } catch (e) { /* fallback */ }
-  }
-  localStorage.removeItem('personalNote_' + seq);
-}
 
 function token(i) {
   if (i === PASS) return "P";
@@ -890,16 +781,6 @@ function showNotesPanel(effectiveIndex, label) {
     historyEl.appendChild(div);
   }
 
-  // Nota personale per questa sequenza
-  const seqKeyStr = seqKey(seq);
-  document.getElementById("personalNoteText").value = "";
-  document.getElementById("personalNoteStatus").textContent = "";
-  loadPersonalNote(seqKeyStr).then(text => {
-    if (text) {
-      document.getElementById("personalNoteText").value = text;
-    }
-  });
-
   document.getElementById("notes").style.display = "block";
   document.getElementById("grid").style.display = "none";
   document.getElementById("bottomRow").style.display = "none";
@@ -1026,29 +907,6 @@ function resetAuction() {
   cancel();
   render();
 }
-
-// Event listener per la nota personale
-document.getElementById('savePersonalBtn').addEventListener('click', async () => {
-  const seqKeyStr = seqKey([...history, selected]);
-  const text = document.getElementById('personalNoteText').value.trim();
-  const status = document.getElementById('personalNoteStatus');
-  if (!text) {
-    status.textContent = "Scrivi qualcosa prima di salvare.";
-    status.style.color = "#ff5555";
-    return;
-  }
-  const ok = await savePersonalNote(seqKeyStr, text);
-  status.textContent = ok ? "Nota salvata." : "Errore nel salvataggio.";
-  status.style.color = ok ? "#4caf50" : "#ff5555";
-});
-
-document.getElementById('deletePersonalBtn').addEventListener('click', async () => {
-  const seqKeyStr = seqKey([...history, selected]);
-  await deletePersonalNote(seqKeyStr);
-  document.getElementById("personalNoteText").value = "";
-  document.getElementById("personalNoteStatus").textContent = "Nota eliminata.";
-  document.getElementById("personalNoteStatus").style.color = "#4caf50";
-});
 
 refreshSpecialStateFromHistory();
 render();
