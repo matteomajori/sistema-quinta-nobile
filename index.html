@@ -549,7 +549,7 @@ function suitize(text) {
     .replace(/(\d+[-+]?\d*)f/g, '$1♣')
     .replace(/(\d+[-+]?\d*)q/g, '$1♦')
     .replace(/(\d+[-+]?\d*)c/g, '$1♥')
-    .replace(/(\d+[-+]?\d*)p/g, '$1♠');
+    .replace(/(\d+[-+]?\d*)p(?!t)/g, '$1♠');
   return text
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     // numero+simbolo (4-5♠) oppure simbolo da solo (♥) → span colorato, un solo passaggio
