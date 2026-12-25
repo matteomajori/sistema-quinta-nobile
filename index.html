@@ -271,7 +271,7 @@ const notes = {};
 const barrage = (n, s, extra = "") =>
   `Apertura ${n}${s} (barrage${extra})\n\nha 7+${s}, 2 onori (o un onore + J10)\npoco altro a lato\n\nda solo fa 3 prese in meno di quelle dichiarate\nil rispondente decide - non riaprirà`;
 
-notes["1F"] = "provaApertura 1♣\n\nBilanciata (12-14pt o 18-20pt):\n ha 4-♠, 4-♥, 3-♦ \n e 3+♣ oppure la 4♠4♥3♦2♣\n\nSbilanciata (12-20pt):\n ha ♣ seme più lungo\n oppure la 4♠4♥1♦4♣";
+notes["1F"] = "Apertura 1♣\n\nBilanciata (12-14pt o 18-20pt):\n ha 4-♠, 4-♥, 3-♦ \n e 3+♣ oppure la 4♠4♥3♦2♣\n\nSbilanciata (12-20pt):\n ha ♣ seme più lungo\n oppure la 4♠4♥1♦4♣";
 notes["1F1Q"] = "Risposta a 1♣\n\nho 4+♦ (regola del colore), 5+pt\n1-su-1: forzante";
 notes["1F1Q1C"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)\nha 4+♥ (regola del colore)";
 notes["1F1Q1P"] = "Ridichiarazione dopo 1-su-1\n\nha 12-15pt (diritto)\nha 4♠ (regola del colore)";
@@ -723,19 +723,80 @@ function render() {
   if (history.length === 0) {
     current.innerHTML = "Nessuna licita effettuata";
   } else {
-    let seq = history.map(i => {
-      if (i === PASS) return `<span style="color:#aaa">Passo</span>`;
-      if (i === PASS + OPPONENT_OFFSET) return `<span style="color:#f0c000">Passo</span>`;
-      if (i === OPPONENT_DOUBLE) return `<span style="color:#f0c000">X</span>`;
-      if (i === OUR_DOUBLE) return `<span style="color:#fff">X</span>`;
-      if (i === OPPONENT_REDOUBLE) return `<span style="color:#f0c000">XX</span>`;
-      if (i === OUR_REDOUBLE) return `<span style="color:#fff">XX</span>`;
-      if (i >= OPPONENT_OFFSET) return `<span style="color:#f0c000">${bids[i - OPPONENT_OFFSET].label}</span>`;
-      return `<span class="${bids[i].color}">${bids[i].label}</span>`;
-    }).join(" &rarr; ");
+    // --- FUNZIONE CONFIGURABILE: verifica se una licita è intervento avversario ---
+    // TODO: Personalizza questa funzione in base a come il tuo sistema identifica
+    // gli interventi avversari nelle licite confermate. Attualmente è un placeholder.
+    function isBidInterventoAvversario(idx) {
+      const i = history[idx];
+      // Esempio placeholder: restituisce true se l'indice è >= 50
+      // In alternativa, controlla proprietà specifiche della tua applicazione
+      return i >= 50;
+    }
+    // --- fine funzione configurabile ---
+
+    // --- determinazione colore per una singola licita ---
+    function bidColorStyle(i) {
+      // Se questa licita è intervento avversario, mostrala in giallo
+      if (isBidInterventoAvversario(i)) return "color:#c8a000";
+      // altrimenti usa il colore normale del seme
+      if (i === PASS) return "color:#aaa";
+      if (i === PASS + OPPONENT_OFFSET) return "color:#f0c000";
+      if (i === OPPONENT_DOUBLE) return "color:#f0c000";
+      if (i === OUR_DOUBLE) return "color:#fff";
+      if (i === OPPONENT_REDOUBLE) return "color:#f0c000";
+      if (i === OUR_REDOUBLE) return "color:#fff";
+      if (i >= OPPONENT_OFFSET) return "color:#f0c000";
+      return ""; // usata la classe CSS del seme
+    }
+    function bidHtml(i) {
+      const style = bidColorStyle(i);
+      if (i === PASS) return '<span style="color:#aaa">Passo</span>';
+      if (i === PASS + OPPONENT_OFFSET) return '<span style="color:#f0c000">Passo</span>';
+      if (i === OPPONENT_DOUBLE) return '<span style="color:#f0c000">X</span>';
+      if (i === OUR_DOUBLE) return '<span style="color:#fff">X</span>';
+      if (i === OPPONENT_REDOUBLE) return '<span style="color:#f0c000">XX</span>';
+      if (i === OUR_REDOUBLE) return '<span style="color:#fff">XX</span>';
+      if (i >= OPPONENT_OFFSET) return '<span style="color:#f0c000">' + bids[i - OPPONENT_OFFSET].label + '</span>';
+      return '<span class="' + bids[i].color + '">' + bids[i].label + '</span>';
+    }
+    // --- fine determinazione colore ---
+
+    // --- generazione freccia con colore condizionato ---
+    function arrowStyle(i, leftIdx, rightIdx) {
+      // se la licita a sinistra o a destra è intervento avversario, l'arrow diventa gialla
+      const leftYellow = (leftIdx !== undefined && isBidInterventoAvversario(leftIdx));
+      const rightYellow = (rightIdx !== undefined && isBidInterventoAvversario(rightIdx));
+      if (leftYellow || rightYellow) return "style=\"color:#f0c000\"";
+      return "";
+    }
+    function arrowHtml(i, leftIdx, rightIdx) {
+      const style = arrowStyle(i, leftIdx, rightIdx);
+      const base = ' &rarr; ';
+      if (style) return '<span ' + style + '>' + base.trim() + '</span>';
+      return base;
+    }
+    // --- fine generazione freccia ---
+
+    let seq = '';
+    for (let idx = 0; idx < history.length; idx++) {
+      const i = history[idx];
+      const leftIdx = history[idx - 1];
+      const rightIdx = history[idx + 1];
+      // freccia a sinistra (se non è il primo elemento)
+      if (idx > 0) {
+        seq += arrowHtml(idx, leftIdx, rightIdx);
+      }
+      seq += bidHtml(i);
+    }
+    // eventuale intervento avversario in corso (stato temporaneo)
+    // Aggiungo una freccia separatrice se ci sono licite nella storia
     if (awaitingOpponent) {
-      if (seq) seq += " &rarr; ";
-      seq += `<span style="color:#f0c000;font-style:italic">intervento avversario in corso</span>`;
+      if (history.length > 0) {
+        // Aggiungo freccia gialla prima del testo intervento (poichè l'ultima licita potrebbe essere gialla)
+        seq += ' <span style="color:#f0c000"> &rarr; </span><span style="color:#f0c000;font-style:italic">intervento avversario in corso</span>';
+      } else {
+        seq += '<span style="color:#f0c000;font-style:italic">intervento avversario in corso</span>';
+      }
     }
     current.innerHTML = seq;
   }
