@@ -761,11 +761,11 @@ function render() {
     // L'arrow tra due licite diventa gialla se almeno una delle due è un intervento avversario.
     // Così, quando c'è una licita gialla, le due frecce adiacenti sono gialle.
     function arrowStyle(idx) {
-      const i = history[idx];
-      const leftIdx = history[idx - 1];
-      const rightIdx = history[idx + 1];
-      const leftYellow = isBidInterventoAvversario(leftIdx);
-      const rightYellow = isBidInterventoAvversario(rightIdx);
+      // idx è la posizione del bid corrente; la freccia è tra history[idx-1] e history[idx]
+      const leftBid = history[idx - 1];  // bid a sinistra della freccia
+      const rightBid = history[idx];     // bid a destra della freccia
+      const leftYellow = isBidInterventoAvversario(leftBid);
+      const rightYellow = isBidInterventoAvversario(rightBid);
       if (leftYellow || rightYellow) return "color:#f0c000";
       return "";
     }
