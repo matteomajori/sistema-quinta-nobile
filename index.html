@@ -723,16 +723,13 @@ function render() {
   if (history.length === 0) {
     current.innerHTML = "Nessuna licita effettuata";
   } else {
-    // --- FUNZIONE CONFIGURABILE: verifica se una licita è intervento avversario ---
-    // TODO: Personalizza questa funzione in base a come il tuo sistema identifica
-    // gli interventi avversari nelle licite confermate. Attualmente è un placeholder.
-    function isBidInterventoAvversario(idx) {
-      const i = history[idx];
-      // Esempio placeholder: restituisce true se l'indice è >= 50
-      // In alternativa, controlla proprietà specifiche della tua applicazione
-      return i >= 50;
+    // --- FUNZIONE: verifica se una licita è intervento avversario (index >= OPPONENT_OFFSET e non nostri) ---
+    function isBidInterventoAvversario(i) {
+      if (i === undefined || i === null) return false;
+      if (i >= OPPONENT_OFFSET && i !== OUR_DOUBLE && i !== OUR_REDOUBLE) return true;
+      return false;
     }
-    // --- fine funzione configurabile ---
+    // --- fine funzione ---
 
     // --- determinazione colore per una singola licita ---
     function bidColorStyle(i) {
@@ -749,7 +746,6 @@ function render() {
       return ""; // usata la classe CSS del seme
     }
     function bidHtml(i) {
-      const style = bidColorStyle(i);
       if (i === PASS) return '<span style="color:#aaa">Passo</span>';
       if (i === PASS + OPPONENT_OFFSET) return '<span style="color:#f0c000">Passo</span>';
       if (i === OPPONENT_DOUBLE) return '<span style="color:#f0c000">X</span>';
@@ -762,17 +758,21 @@ function render() {
     // --- fine determinazione colore ---
 
     // --- generazione freccia con colore condizionato ---
-    function arrowStyle(i, leftIdx, rightIdx) {
-      // se la licita a sinistra o a destra è intervento avversario, l'arrow diventa gialla
-      const leftYellow = (leftIdx !== undefined && isBidInterventoAvversario(leftIdx));
-      const rightYellow = (rightIdx !== undefined && isBidInterventoAvversario(rightIdx));
-      if (leftYellow || rightYellow) return "style=\"color:#f0c000\"";
+    // L'arrow tra due licite diventa gialla se almeno una delle due è un intervento avversario.
+    // Così, quando c'è una licita gialla, le due frecce adiacenti sono gialle.
+    function arrowStyle(idx) {
+      const i = history[idx];
+      const leftIdx = history[idx - 1];
+      const rightIdx = history[idx + 1];
+      const leftYellow = isBidInterventoAvversario(leftIdx);
+      const rightYellow = isBidInterventoAvversario(rightIdx);
+      if (leftYellow || rightYellow) return "color:#f0c000";
       return "";
     }
-    function arrowHtml(i, leftIdx, rightIdx) {
-      const style = arrowStyle(i, leftIdx, rightIdx);
+    function arrowHtml(idx) {
+      const style = arrowStyle(idx);
       const base = ' &rarr; ';
-      if (style) return '<span ' + style + '>' + base.trim() + '</span>';
+      if (style) return '<span style="' + style + '">' + base.trim() + '</span>';
       return base;
     }
     // --- fine generazione freccia ---
@@ -780,11 +780,9 @@ function render() {
     let seq = '';
     for (let idx = 0; idx < history.length; idx++) {
       const i = history[idx];
-      const leftIdx = history[idx - 1];
-      const rightIdx = history[idx + 1];
       // freccia a sinistra (se non è il primo elemento)
       if (idx > 0) {
-        seq += arrowHtml(idx, leftIdx, rightIdx);
+        seq += arrowHtml(idx);
       }
       seq += bidHtml(i);
     }
